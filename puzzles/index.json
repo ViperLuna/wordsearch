@@ -25,6 +25,12 @@
       "count": 84
     },
     {
+      "id": "dairy",
+      "file": "dairy.json",
+      "theme": "Dairy",
+      "count": 70
+    },
+    {
       "id": "electronics",
       "file": "electronics.json",
       "theme": "Electronic Devices",

@@ -1,0 +1,19 @@
+{
+  "version": 1,
+  "theme": "Dairy",
+  "description": "From the cow, mostly.",
+  "wordsPerPuzzle": 25,
+  "words": [
+    "Milk", "Cheese", "Butter", "Cream", "Yogurt", "Cheddar", "Mozzarella", "Swiss",
+    "Brie", "Gouda", "Ricotta", "Parmesan", "Custard", "Pudding", "Buttermilk", "Whey",
+    "Curds", "Lactose", "Creamery", "Pasteurize", "Churn", "Udder", "Cow", "Goat",
+    "Almond", "Soy",
+
+    "Feta", "Provolone", "Gruyere", "Camembert", "Mascarpone", "Paneer", "Halloumi", "Colby",
+    "Pepper Jack", "Cottage Cheese", "Cream Cheese", "Sour Cream", "Kefir", "Ice Cream", "Gelato", "Whipped Cream",
+    "Half and Half", "Skim", "Whole Milk", "Ghee", "Milkshake", "Latte", "Dairy Farm", "Barn",
+    "Pasture", "Calf", "Heifer", "Bovine", "Sheep", "Oat", "Casein", "Calcium",
+    "Cultures", "Fondue", "Quiche", "Cheesecake", "Eggnog", "Cream Puff", "Sundae", "Smoothie",
+    "Ranch", "Alfredo", "Lasagna", "Cheddar Curds"
+  ]
+}
