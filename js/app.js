@@ -164,13 +164,17 @@ function syncWordClasses() {
   }
 }
 
+// Hollow capsule (stadium outline) around a found word.
 function rings(w, pos, cls, color, idx) {
-  const r = 0.42 - (idx % 3) * 0.05; // slightly different sizes so overlapping finds stay visible
-  for (let i = 0; i < w.letters.length; i++) {
-    els.foundLines.append(svg('circle', {
-      cx: pos.x + pos.dx * i + 0.5, cy: pos.y + pos.dy * i + 0.5, r, class: cls, stroke: color,
-    }));
-  }
+  const r = 0.44 - (idx % 3) * 0.05; // slightly different sizes so overlapping finds stay visible
+  const L = w.letters.length - 1;
+  const x1 = pos.x + 0.5, y1 = pos.y + 0.5;
+  const d = Math.hypot(pos.dx * L, pos.dy * L);
+  const deg = (Math.atan2(pos.dy, pos.dx) * 180) / Math.PI;
+  els.foundLines.append(svg('rect', {
+    x: -r, y: -r, width: d + 2 * r, height: 2 * r, rx: r, ry: r,
+    transform: `translate(${x1} ${y1}) rotate(${deg})`, class: cls, stroke: color,
+  }));
 }
 
 function renderLines() {
