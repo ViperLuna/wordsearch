@@ -1,0 +1,21 @@
+{
+  "version": 1,
+  "theme": "Board Games",
+  "description": "Game night.",
+  "wordsPerPuzzle": 25,
+  "words": [
+    "Monopoly", "Scrabble", "Checkers", "Chess", "Clue", "Risk", "Battleship", "Sorry",
+    "Life", "Uno", "Yahtzee", "Operation", "Candyland", "Catan", "Trouble", "Backgammon",
+    "Stratego", "Dice", "Spinner", "Pawn", "Token", "Timer", "Board", "Cards",
+    "Banker", "Jail", "Draw", "Turn",
+
+    "Connect Four", "Jenga", "Mancala", "Parcheesi", "Pictionary", "Taboo", "Boggle", "Sequence",
+    "Mastermind", "Othello", "Dominoes", "Mahjong", "Cranium", "Twister", "Mouse Trap", "Hungry Hippos",
+    "Guess Who", "Trivial Pursuit", "Rummikub", "Carcassonne", "Ticket to Ride", "Pandemic", "Dixit", "Azul",
+    "Rook", "Knight", "Bishop", "Queen", "King", "Checkmate", "Roll", "Move",
+    "Rules", "Players", "Winner", "Meeple", "Miniature", "Cardboard", "Game Night", "Tile",
+    "Rack", "Hotel", "Property", "Chance", "Community Chest", "Boardwalk", "Colonel Mustard", "Candlestick",
+    "Dreidel", "Cribbage", "Chinese Checkers", "Snakes and Ladders", "Ludo", "Stack", "Wager", "Scoreboard",
+    "Rematch"
+  ]
+}
