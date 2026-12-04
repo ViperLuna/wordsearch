@@ -11,7 +11,7 @@ const els = {
   themeTitle: $('themeTitle'), progress: $('progress'), timer: $('timer'),
   wordList: $('wordList'), hintBtn: $('hintBtn'), giveUpBtn: $('giveUpBtn'),
   stats: $('stats'), winDialog: $('winDialog'), winText: $('winText'), winNext: $('winNext'),
-  toast: $('toast'),
+  toast: $('toast'), liveWord: $('liveWord'),
 };
 
 const app = {
@@ -232,9 +232,27 @@ function updateEnd(e) {
   sel.ey = sel.sy + uy * steps;
 }
 
+function selLetters() {
+  const len = Math.max(Math.abs(sel.ex - sel.sx), Math.abs(sel.ey - sel.sy)) + 1;
+  const dx = Math.sign(sel.ex - sel.sx), dy = Math.sign(sel.ey - sel.sy);
+  let out = '';
+  for (let i = 0; i < len; i++) out += app.puzzle.grid[sel.sy + dy * i][sel.sx + dx * i];
+  return out;
+}
+
+// Banner above the board: shows the letters in the order you drag them.
+let liveTimer;
+function showLive(text, cls = '', hold = 0) {
+  clearTimeout(liveTimer);
+  els.liveWord.textContent = text;
+  els.liveWord.className = 'live ' + cls;
+  if (hold) liveTimer = setTimeout(() => { els.liveWord.textContent = ''; els.liveWord.className = 'live'; }, hold);
+}
+
 function drawSel(bad = false) {
   const r = els.selLine;
   if (!sel) { r.setAttribute('visibility', 'hidden'); return; }
+  if (!bad) showLive(selLetters());
   const dx = Math.sign(sel.ex - sel.sx), dy = Math.sign(sel.ey - sel.sy);
   const d = Math.hypot(sel.ex - sel.sx, sel.ey - sel.sy);
   const deg = (Math.atan2(dy, dx) * 180) / Math.PI;
@@ -263,7 +281,7 @@ els.board.addEventListener('pointermove', (e) => {
   drawSel();
 });
 els.board.addEventListener('contextmenu', (e) => e.preventDefault());
-els.board.addEventListener('pointercancel', () => { sel = null; drawSel(); });
+els.board.addEventListener('pointercancel', () => { sel = null; drawSel(); showLive(''); });
 els.board.addEventListener('pointerup', (e) => {
   if (!sel) return;
   updateEnd(e);
@@ -284,17 +302,20 @@ els.board.addEventListener('pointerup', (e) => {
   if (len > 1 && fresh) {
     sel = null;
     drawSel();
+    showLive(app.puzzle.words[fresh[0]].display, 'ok', 900);
     markFound(fresh[0], { x: done.sx, y: done.sy, dx, dy });
   } else if (len > 1 && hits.length) {
-    toast('Already found that one.', 1500);
     sel = null;
     drawSel();
+    showLive('Already found', 'dim', 900);
   } else if (len > 1) {
     drawSel(true);
-    setTimeout(() => { sel = null; drawSel(); }, 250);
+    showLive(letters, 'bad', 450);
+    setTimeout(() => { sel = null; drawSel(); }, 300);
   } else {
     sel = null;
     drawSel();
+    showLive('');
   }
 });
 
