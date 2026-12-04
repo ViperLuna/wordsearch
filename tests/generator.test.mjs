@@ -181,3 +181,22 @@ test('easy is the smallest grid, hard the largest', () => {
     assert.ok(e < m && m < h, `${theme}: easy ${e} medium ${m} hard ${h}`);
   }
 });
+
+test('hard sometimes nests short words inside longer ones on purpose (ERA in DESPERATION); easy/medium never do', () => {
+  const list = ['DESPERATION', 'ERA', 'TIO', 'SPE', 'CAT', 'DOG', 'BIRD', 'FISH', 'LAMP', 'ROCKET'];
+  const run = (difficulty) => {
+    let nested = 0;
+    for (let seed = 1; seed <= 40; seed++) {
+      const p = generatePuzzle(list, { seed, difficulty });
+      const cells = (w) => Array.from({ length: w.letters.length }, (_, i) => (w.y + w.dy * i) * p.size + w.x + w.dx * i);
+      const host = new Set(cells(p.words.find((w) => w.letters === 'DESPERATION')));
+      for (const w of p.words) assert.equal(wordAt(p, w), w.letters);
+      if (['ERA', 'TIO', 'SPE'].some((l) => cells(p.words.find((w) => w.letters === l)).every((c) => host.has(c)))) nested++;
+    }
+    return nested;
+  };
+  const hard = run('hard');
+  assert.ok(hard >= 8 && hard <= 36, `hard nested in ${hard}/40`);
+  assert.equal(run('medium'), 0);
+  assert.equal(run('easy'), 0);
+});

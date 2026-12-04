@@ -43,16 +43,19 @@ export const DIFFICULTIES = {
     density: 0.65,
     dirs: { E: 1, S: 1, SE: 1, NE: 0.6 },
     decoys: 0.15, near: 0, blend: 0,
+    nest: false,
   },
   medium: {
     density: 0.52,
     dirs: { E: 0.7, S: 0.8, SE: 1, NE: 1, W: 1, N: 1, NW: 1, SW: 1 },
     decoys: 0.6, near: 0.25, blend: 0.25,
+    nest: false,
   },
   hard: {
     density: 0.4,
     dirs: { E: 0.5, S: 0.5, SE: 0.7, NE: 1, W: 1.3, N: 1.3, NW: 1.4, SW: 1.4 },
     decoys: 1.1, near: 0.4, blend: 0.3,
+    nest: true, // hard only: short words may be hidden inside longer placed words
   },
 };
 
@@ -113,6 +116,7 @@ function makeStyle(rng) {
   for (const d of DIRECTIONS) dirBias[d.name] = (rng() - 0.5) * 0.9;
   return {
     overlap: 0.7 + rng() * 0.9,
+    nest: (rng() - 0.5) * 1.6, // appetite for hiding a short word inside an already-placed one
     balance: 0.5 + rng() * 0.6,
     crowd: 0.12 + rng() * 0.2,
     edge: 0.3 + rng() * 0.9,
@@ -276,7 +280,10 @@ function attempt(words, n, preset, rng) {
               overlaps++;
             }
           }
-          if (!ok || overlaps === L) continue;
+          if (!ok) continue;
+          // overlaps === L means the word already exists inside placed letters (ERA in DESPERATION).
+          // On hard that's a legal, free placement scored as a bonus; otherwise it's skipped.
+          if (overlaps === L && !preset.nest) continue;
 
           let crowd = 0, border = 0;
           for (let i = 0; i < L; i++) {
@@ -291,7 +298,7 @@ function attempt(words, n, preset, rng) {
           const cd = Math.hypot(midx - (n - 1) / 2, midy - (n - 1) / 2) / (n / 2);
 
           const s =
-            style.overlap * overlapValue(overlaps) +
+            style.overlap * (overlaps === L ? 1.6 + style.nest : overlapValue(overlaps)) +
             dirTerm +
             style.center * (1 - cd) -
             style.edge * (border / L) -
