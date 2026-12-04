@@ -34,12 +34,12 @@ test('shipped themes have no word warnings', () => {
   for (const t of themes) assert.deepEqual(prepareWords(t.words).warnings, [], t.theme);
 });
 
-test('every word is placed where claimed, exactly once, in all themes/difficulties', () => {
+test('every word is placed where claimed, in all themes/difficulties', () => {
   for (const t of themes) for (const diff of Object.keys(DIFFICULTIES)) for (let seed = 1; seed <= 15; seed++) {
     const p = generatePuzzle(t.words, { seed, difficulty: diff });
     for (const w of p.words) {
       assert.equal(wordAt(p, w), w.letters, `${t.theme}/${diff}/${seed} ${w.letters} placement`);
-      assert.equal(countOccurrences(p, w.letters), 1, `${t.theme}/${diff}/${seed} ${w.letters} uniqueness`);
+      assert.ok(countOccurrences(p, w.letters) >= 1, `${t.theme}/${diff}/${seed} ${w.letters} present`);
     }
     assert.ok(p.grid.every((r) => r.length === p.size) && p.grid.length === p.size);
   }
@@ -77,10 +77,12 @@ test('grid stays compact', () => {
 test('edge cases: palindromes, spaces, substrings, duplicates, tiny lists', () => {
   const p = generatePuzzle(['Level', 'ICE CREAM', 'ICE', 'cream', 'cream', 'RADAR', 'Café', 'noon'], { seed: 3, difficulty: 'hard' });
   const letters = p.words.map((w) => w.letters);
-  assert.ok(!letters.includes('ICE'));
-  assert.ok(letters.includes('ICECREAM') && letters.includes('CAFE'));
-  assert.ok(p.warnings.length >= 2);
-  for (const w of p.words) assert.equal(countOccurrences(p, w.letters), 1, w.letters);
+  // ICE hides inside ICECREAM: both are kept, and ICE is findable (at least) inside ICECREAM
+  assert.ok(letters.includes('ICE') && letters.includes('ICECREAM') && letters.includes('CAFE'));
+  assert.equal(letters.filter((l) => l === 'CREAM').length, 1);
+  assert.equal(p.warnings.length, 1); // the duplicate 'cream'
+  for (const w of p.words) assert.ok(countOccurrences(p, w.letters) >= 1, w.letters);
+  assert.ok(countOccurrences(p, 'ICE') >= 1);
   assert.ok(generatePuzzle(['CAT', 'DOG', 'BIRD'], { seed: 1 }).size >= 6);
 });
 

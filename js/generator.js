@@ -16,8 +16,8 @@
 //  3. Several successful attempts are compared and the best-balanced one wins.
 //     If the size is too tight, the grid grows by one and we try again.
 //  4. Fill the rest with letters drawn from the word list + English frequency,
-//     sprinkle decoy fragments (near-miss words), then verify every word
-//     appears exactly once and nudge filler letters until that's true.
+//     sprinkle decoy fragments (near-miss words). Accidental extra copies
+//     of a word are fine: any occurrence the player finds counts.
 
 export const DIRECTIONS = [
   { name: 'E', dx: 1, dy: 0 },
@@ -99,17 +99,8 @@ export function prepareWords(entries, maxSize = 30) {
     seen.add(letters);
     items.push({ display: display.toUpperCase(), letters, meta: obj });
   }
-  const words = [];
-  for (const it of items) {
-    const host = items.find(
-      (o) => o !== it && (o.letters.includes(it.letters) || reverse(o.letters).includes(it.letters))
-    );
-    if (host) {
-      warnings.push(`"${it.display}" skipped (hidden inside "${host.display}").`);
-      continue;
-    }
-    words.push(it);
-  }
+  // Words hidden inside other words are fine: any occurrence in the grid counts.
+  const words = items;
   return { words, warnings };
 }
 
@@ -158,38 +149,6 @@ function buildPool(words, rng) {
   };
 }
 
-/** Find occurrences of word anywhere (all 8 dirs) that aren't the placed one. */
-function findExtras(cells, n, words, placedKeys) {
-  const extras = [];
-  for (let wi = 0; wi < words.length; wi++) {
-    const L = words[wi].letters;
-    const len = L.length;
-    for (let y = 0; y < n; y++) {
-      for (let x = 0; x < n; x++) {
-        if (cells[y * n + x] !== L[0]) continue;
-        for (const d of DIRECTIONS) {
-          const ex = x + d.dx * (len - 1);
-          const ey = y + d.dy * (len - 1);
-          if (ex < 0 || ey < 0 || ex >= n || ey >= n) continue;
-          let ok = true;
-          for (let i = 1; i < len; i++) {
-            if (cells[(y + d.dy * i) * n + x + d.dx * i] !== L[i]) { ok = false; break; }
-          }
-          if (!ok) continue;
-          const a = y * n + x;
-          const b = ey * n + ex;
-          const key = a < b ? `${a}-${b}` : `${b}-${a}`;
-          if (key === placedKeys[wi]) continue;
-          const idxs = [];
-          for (let i = 0; i < len; i++) idxs.push((y + d.dy * i) * n + x + d.dx * i);
-          extras.push(idxs);
-        }
-      }
-    }
-  }
-  return extras;
-}
-
 function fillGrid(cells, n, placed, words, preset, active, rng) {
   const fixed = new Uint8Array(n * n);
   for (let i = 0; i < cells.length; i++) if (cells[i]) fixed[i] = 1;
@@ -224,26 +183,7 @@ function fillGrid(cells, n, placed, words, preset, active, rng) {
 
   for (let i = 0; i < cells.length; i++) if (!cells[i]) cells[i] = pick();
 
-  const placedKeys = placed.map((p) => {
-    const a = p.y * n + p.x;
-    const b = (p.y + p.dy * (p.letters.length - 1)) * n + p.x + p.dx * (p.letters.length - 1);
-    return a < b ? `${a}-${b}` : `${b}-${a}`;
-  });
-  // placed is in placement order; findExtras needs the same order as `words`
-  const keyByLetters = new Map(placed.map((p, i) => [p.letters, placedKeys[i]]));
-  const keys = words.map((w) => keyByLetters.get(w.letters));
-
-  for (let iter = 0; iter < 300; iter++) {
-    const extras = findExtras(cells, n, words, keys);
-    if (!extras.length) return true;
-    for (const idxs of extras) {
-      const mutable = idxs.filter((i) => !fixed[i]);
-      if (!mutable.length) return false;
-      const i = mutable[Math.floor(rng() * mutable.length)];
-      cells[i] = pick(cells[i]);
-    }
-  }
-  return false;
+  return true;
 }
 
 function attempt(words, n, preset, rng) {

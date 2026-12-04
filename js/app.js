@@ -21,7 +21,7 @@ const app = {
   themeId: null,
   difficulty: 'medium',
   puzzle: null,
-  found: new Map(), // word index -> true
+  found: new Map(), // word index -> {x,y,dx,dy} where the player actually found it
   missed: new Set(),
   elapsed: 0,
   hints: 0,
@@ -96,7 +96,13 @@ async function newPuzzle() {
 
 function startGame(puzzle, s) {
   app.puzzle = puzzle;
-  app.found = new Map((s.found || []).map((i) => [i, true]));
+  app.found = new Map(
+    (s.found || []).map((f) => {
+      if (Array.isArray(f)) return f; // [index, {x,y,dx,dy}]
+      const w = puzzle.words[f]; // older saves: just an index
+      return [f, { x: w.x, y: w.y, dx: w.dx, dy: w.dy }];
+    })
+  );
   app.missed = new Set(s.missed || []);
   app.elapsed = s.elapsed || 0;
   app.hints = s.hints || 0;
@@ -112,7 +118,7 @@ function startGame(puzzle, s) {
 function persist() {
   store.set('game', {
     themeId: app.themeId, difficulty: app.difficulty, puzzle: app.puzzle,
-    found: [...app.found.keys()], missed: [...app.missed],
+    found: [...app.found], missed: [...app.missed],
     elapsed: app.elapsed, hints: app.hints, done: app.done,
   });
 }
@@ -158,19 +164,20 @@ function syncWordClasses() {
   }
 }
 
-function lineFor(w, cls, color) {
-  const L = w.letters.length - 1;
-  return svg('line', {
-    x1: w.x + 0.5, y1: w.y + 0.5, x2: w.x + w.dx * L + 0.5, y2: w.y + w.dy * L + 0.5,
-    class: cls, stroke: color,
-  });
+function rings(w, pos, cls, color, idx) {
+  const r = 0.42 - (idx % 3) * 0.05; // slightly different sizes so overlapping finds stay visible
+  for (let i = 0; i < w.letters.length; i++) {
+    els.foundLines.append(svg('circle', {
+      cx: pos.x + pos.dx * i + 0.5, cy: pos.y + pos.dy * i + 0.5, r, class: cls, stroke: color,
+    }));
+  }
 }
 
 function renderLines() {
   els.foundLines.innerHTML = '';
   app.puzzle.words.forEach((w, i) => {
-    if (app.found.has(i)) els.foundLines.append(lineFor(w, 'found', colorFor(i)));
-    else if (app.missed.has(i)) els.foundLines.append(lineFor(w, 'missed', '#fff'));
+    if (app.found.has(i)) rings(w, app.found.get(i), 'found', colorFor(i), i);
+    else if (app.missed.has(i)) rings(w, w, 'missed', '#fff', i);
   });
 }
 
@@ -237,6 +244,7 @@ els.board.addEventListener('pointermove', (e) => {
   updateEnd(e);
   drawSel();
 });
+els.board.addEventListener('contextmenu', (e) => e.preventDefault());
 els.board.addEventListener('pointercancel', () => { sel = null; drawSel(); });
 els.board.addEventListener('pointerup', (e) => {
   if (!sel) return;
@@ -247,11 +255,22 @@ els.board.addEventListener('pointerup', (e) => {
   let letters = '';
   for (let i = 0; i < len; i++) letters += app.puzzle.grid[done.sy + dy * i][done.sx + dx * i];
   const rev = [...letters].reverse().join('');
-  const idx = app.puzzle.words.findIndex((w, i) => !app.found.has(i) && (w.letters === letters || w.letters === rev));
-  if (idx >= 0 && len > 1) {
+  // Any occurrence counts, not just where the generator put the word.
+  const hits = [];
+  app.puzzle.words.forEach((w, i) => {
+    if (w.letters === letters) hits.push([i, 0]);
+    else if (w.letters === rev) hits.push([i, 1]);
+  });
+  hits.sort((a, b) => a[1] - b[1]);
+  const fresh = hits.find(([i]) => !app.found.has(i));
+  if (len > 1 && fresh) {
     sel = null;
     drawSel();
-    markFound(idx);
+    markFound(fresh[0], { x: done.sx, y: done.sy, dx, dy });
+  } else if (len > 1 && hits.length) {
+    toast('Already found that one.', 1500);
+    sel = null;
+    drawSel();
   } else if (len > 1) {
     drawSel(true);
     setTimeout(() => { sel = null; drawSel(); }, 250);
@@ -261,8 +280,8 @@ els.board.addEventListener('pointerup', (e) => {
   }
 });
 
-function markFound(i) {
-  app.found.set(i, true);
+function markFound(i, pos) {
+  app.found.set(i, pos);
   app.missed.delete(i);
   renderLines();
   syncWordClasses();

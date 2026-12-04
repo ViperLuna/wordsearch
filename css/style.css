@@ -39,6 +39,8 @@ main { display: flex; flex-wrap: wrap; gap: 20px; justify-content: center; align
   touch-action: none;
   user-select: none;
   -webkit-user-select: none;
+  -webkit-touch-callout: none;
+  -webkit-tap-highlight-color: transparent;
   cursor: crosshair;
 }
 .cells { display: grid; width: 100%; height: 100%; grid-template-columns: repeat(var(--n), 1fr); grid-template-rows: repeat(var(--n), 1fr); }
@@ -48,8 +50,8 @@ main { display: flex; flex-wrap: wrap; gap: 20px; justify-content: center; align
 
 .overlay { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
 .overlay line { stroke-linecap: round; stroke-width: .78; }
-.overlay line.found { opacity: .5; }
-.overlay line.missed { stroke: #fff; opacity: .35; stroke-dasharray: .01 1.2; stroke-width: .5; }
+.overlay circle { fill: none; stroke-width: .1; }
+.overlay circle.missed { opacity: .5; stroke-dasharray: .12 .1; }
 .overlay line.sel { stroke: var(--accent); opacity: .55; }
 .overlay line.sel.bad { stroke: #ff5d6c; }
 
