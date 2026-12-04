@@ -32,6 +32,14 @@ rebuilds `puzzles/index.json` automatically.
 
 **Potpourri:** the first entry in the theme picker pools every word from every theme (built-in and loaded), removes duplicates, and draws 15 random words for a themeless grid. New theme files feed it automatically.
 
+## Difficulty
+
+| | Grid | Directions | Word overlap | Decoys |
+|---|---|---|---|---|
+| Easy | smallest | forward-ish only | none: words never share a cell | few chunks |
+| Medium | middle | all 8 | only at a word's first/last letter | chunks, one-letter-off, stitched |
+| Hard | largest (max 20x20) | all 8, favors backward | anything goes, incl. hiding a short word inside a longer one (ERA in DESPERATION) | the most |
+
 ## Layout
 
 - **Phone / small screen:** the word list is a compact box above the grid showing only the words still to find (a "+N more" chip when they don't all fit). Tap it to open the full list over the grid; found words are struck through. The grid is sized so list + grid fit with no scrolling.

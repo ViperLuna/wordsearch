@@ -200,3 +200,32 @@ test('hard sometimes nests short words inside longer ones on purpose (ERA in DES
   assert.equal(run('medium'), 0);
   assert.equal(run('easy'), 0);
 });
+
+test('overlap rules: easy never shares cells, medium only at end letters, hard shares freely', () => {
+  const stats = { easy: 0, medium: 0, hard: 0 };
+  for (const t of themes) for (const diff of ['easy', 'medium', 'hard']) for (let seed = 1; seed <= 6; seed++) {
+    const words = t.wordsPerPuzzle ? t.words.slice(0, t.wordsPerPuzzle) : t.words;
+    const p = generatePuzzle(words, { seed, difficulty: diff });
+    const owners = new Map(); // cell -> [{word, index}]
+    p.words.forEach((w) => {
+      for (let i = 0; i < w.letters.length; i++) {
+        const c = (w.y + w.dy * i) * p.size + w.x + w.dx * i;
+        if (!owners.has(c)) owners.set(c, []);
+        owners.get(c).push({ w, i });
+      }
+    });
+    for (const [, list] of owners) {
+      if (list.length < 2) continue;
+      stats[diff]++;
+      if (diff === 'easy') assert.fail(`${t.theme}/${seed}: easy words share a cell`);
+      if (diff === 'medium') {
+        // the word placed later had the shared cell as its first or last letter,
+        // so at least one of the words must have it at an end
+        const atEnd = list.some(({ w, i }) => i === 0 || i === w.letters.length - 1);
+        assert.ok(atEnd, `${t.theme}/${seed}: medium words share an interior cell`);
+      }
+    }
+  }
+  assert.equal(stats.easy, 0);
+  assert.ok(stats.medium > 0 && stats.hard > stats.medium, JSON.stringify(stats));
+});

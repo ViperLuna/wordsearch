@@ -43,18 +43,21 @@ export const DIFFICULTIES = {
     density: 0.65,
     dirs: { E: 1, S: 1, SE: 1, NE: 0.6 },
     decoys: 0.15, near: 0, blend: 0,
+    overlap: 'none', // words never share a cell
     nest: false,
   },
   medium: {
     density: 0.52,
     dirs: { E: 0.7, S: 0.8, SE: 1, NE: 1, W: 1, N: 1, NW: 1, SW: 1 },
     decoys: 0.6, near: 0.25, blend: 0.25,
+    overlap: 'ends', // words may share only an end letter (first/last) of the word being placed
     nest: false,
   },
   hard: {
     density: 0.4,
     dirs: { E: 0.5, S: 0.5, SE: 0.7, NE: 1, W: 1.3, N: 1.3, NW: 1.4, SW: 1.4 },
     decoys: 1.1, near: 0.4, blend: 0.3,
+    overlap: 'any', // anything goes
     nest: true, // hard only: short words may be hidden inside longer placed words
   },
 };
@@ -277,6 +280,8 @@ function attempt(words, n, preset, rng) {
             const c = cells[(y + d.dy * i) * n + x + d.dx * i];
             if (c) {
               if (c !== w.letters[i]) { ok = false; break; }
+              if (preset.overlap === 'none') { ok = false; break; }
+              if (preset.overlap === 'ends' && i !== 0 && i !== L - 1) { ok = false; break; }
               overlaps++;
             }
           }
