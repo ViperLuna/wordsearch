@@ -168,3 +168,16 @@ test('a long list is kept whole on every difficulty if it can fit at the size ca
     assert.ok(p.size <= MAX_SIZE);
   }
 });
+
+test('easy is the smallest grid, hard the largest', () => {
+  for (const theme of ['Space', 'Music', 'Ocean', 'Winter']) {
+    const t = themes.find((x) => x.theme === theme);
+    const avg = (diff) => {
+      let sum = 0;
+      for (let seed = 1; seed <= 8; seed++) sum += generatePuzzle(t.words, { seed, difficulty: diff }).size;
+      return sum / 8;
+    };
+    const [e, m, h] = [avg('easy'), avg('medium'), avg('hard')];
+    assert.ok(e < m && m < h, `${theme}: easy ${e} medium ${m} hard ${h}`);
+  }
+});

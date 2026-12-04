@@ -33,22 +33,24 @@ export const DIRECTIONS = [
   { name: 'SW', dx: -1, dy: 1 },
 ];
 
+// density: target share of cells covered by word letters. Smaller density = bigger
+// grid = harder to search, so easy is the smallest grid and hard the largest.
 // dirs: weight per direction (0/missing = not allowed).
 // decoys: fake word pieces per real word; near/blend: share of decoys that are
 // 'one letter off' words / two words stitched together (the rest are fragments).
 export const DIFFICULTIES = {
   easy: {
-    density: 0.42,
+    density: 0.65,
     dirs: { E: 1, S: 1, SE: 1, NE: 0.6 },
     decoys: 0.15, near: 0, blend: 0,
   },
   medium: {
-    density: 0.55,
+    density: 0.52,
     dirs: { E: 0.7, S: 0.8, SE: 1, NE: 1, W: 1, N: 1, NW: 1, SW: 1 },
     decoys: 0.6, near: 0.25, blend: 0.25,
   },
   hard: {
-    density: 0.68,
+    density: 0.4,
     dirs: { E: 0.5, S: 0.5, SE: 0.7, NE: 1, W: 1.3, N: 1.3, NW: 1.4, SW: 1.4 },
     decoys: 1.1, near: 0.4, blend: 0.3,
   },
@@ -334,7 +336,7 @@ function sizeFor(words, density, minSize = 0) {
 }
 
 // Densest packing we'll accept before dropping words from an oversized list.
-// (Easy prefers roomy grids, but at the size cap it packs tighter rather than lose words.)
+// (Hard prefers big sparse grids, but at the size cap it packs tighter rather than lose words.)
 const TRIM_DENSITY = 0.6;
 
 function buildGrid(words, n0, maxSize, preset, rng) {
