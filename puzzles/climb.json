@@ -1,0 +1,19 @@
+{
+  "version": 1,
+  "theme": "Things to Climb",
+  "description": "Up you go.",
+  "wordsPerPuzzle": 25,
+  "words": [
+    "Mountain", "Tree", "Cliff", "Boulder", "Volcano", "Glacier", "Beanstalk", "Ladder",
+    "Stairs", "Fence", "Rope", "Wall", "Tower", "Scaffold", "Trellis", "Lattice", "Bleachers",
+    "Steeple", "Mast", "Pole", "Jungle Gym", "Slide", "Treadmill", "Stairmaster", "Escalator",
+    "Leaderboard",
+
+    "Hill", "Dune", "Summit", "Peak", "Ridge", "Crag", "Ledge", "Slope", "Switchback",
+    "Everest", "Kilimanjaro", "Matterhorn", "Skyscraper", "Pyramid", "Ziggurat", "Lighthouse",
+    "Flagpole", "Windmill", "Silo", "Water Tower", "Billboard", "Monkey Bars", "Rope Ladder",
+    "Stepladder", "Fire Escape", "Staircase", "Spiral Stairs", "Ramp", "Rigging", "Crows Nest",
+    "Vine", "Treehouse", "Climbing Wall", "Rock Face", "Corporate Ladder", "Gangplank",
+    "Ice Wall", "Bunk Bed", "Haystack", "Hilltop"
+  ]
+}

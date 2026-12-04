@@ -37,6 +37,12 @@
       "count": 20
     },
     {
+      "id": "climb",
+      "file": "climb.json",
+      "theme": "Things to Climb",
+      "count": 66
+    },
+    {
       "id": "ball",
       "file": "ball.json",
       "theme": "Things With a Ball",
