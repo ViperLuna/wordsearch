@@ -69,6 +69,18 @@ test('medium/hard use lots of directions, not just forward ones', () => {
   }
 });
 
+test('minimum 8x8, grows with word count, never smaller than needed', () => {
+  assert.equal(generatePuzzle(['CAT', 'DOG', 'BIRD'], { seed: 2 }).size, 8);
+  let last = 0;
+  for (const count of [5, 10, 20, 40, 70]) {
+    const words = themes.flatMap((t) => t.words).slice(0, count);
+    const p = generatePuzzle(words, { seed: 9, difficulty: 'medium' });
+    assert.ok(p.size >= 8 && p.size >= last, `count ${count} -> ${p.size}`);
+    last = p.size;
+  }
+  assert.ok(generatePuzzle(['EXTRAORDINARY', 'CAT', 'DOG'], { seed: 1 }).size >= 13);
+});
+
 test('grid stays compact', () => {
   const p = generatePuzzle(themes[0].words, { seed: 7, difficulty: 'medium' });
   assert.ok(p.size <= 16, `size ${p.size}`);
@@ -83,7 +95,7 @@ test('edge cases: palindromes, spaces, substrings, duplicates, tiny lists', () =
   assert.equal(p.warnings.length, 1); // the duplicate 'cream'
   for (const w of p.words) assert.ok(countOccurrences(p, w.letters) >= 1, w.letters);
   assert.ok(countOccurrences(p, 'ICE') >= 1);
-  assert.ok(generatePuzzle(['CAT', 'DOG', 'BIRD'], { seed: 1 }).size >= 6);
+  assert.ok(generatePuzzle(['CAT', 'DOG', 'BIRD'], { seed: 1 }).size === 8);
 });
 
 test('big lists grow the grid instead of failing', () => {

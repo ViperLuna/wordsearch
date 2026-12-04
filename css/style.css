@@ -49,7 +49,7 @@ main { display: flex; flex-wrap: wrap; gap: 20px; justify-content: center; align
   cursor: crosshair;
 }
 .cells { display: grid; width: 100%; height: 100%; grid-template-columns: repeat(var(--n), 1fr); grid-template-rows: repeat(var(--n), 1fr); }
-.cell { display: grid; place-items: center; font-weight: 700; font-size: calc(100cqw / var(--n) * .52); color: var(--text); }
+.cell { display: grid; place-items: center; font-weight: 700; font-size: calc(100cqw / var(--n) * .62); color: var(--text); }
 .cell.hint { animation: pulse .5s ease-in-out 5; color: #fff; }
 @keyframes pulse { 50% { background: rgba(124,156,255,.55); border-radius: 50%; } }
 

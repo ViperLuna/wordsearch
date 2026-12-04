@@ -19,6 +19,8 @@
 //     sprinkle decoy fragments (near-miss words). Accidental extra copies
 //     of a word are fine: any occurrence the player finds counts.
 
+export const MIN_SIZE = 8; // smallest grid we ever make
+
 export const DIRECTIONS = [
   { name: 'E', dx: 1, dy: 0 },
   { name: 'S', dx: 0, dy: 1 },
@@ -306,7 +308,7 @@ export function generatePuzzle(entries, options = {}) {
 
   const total = words.reduce((a, w) => a + w.letters.length, 0);
   const longest = Math.max(...words.map((w) => w.letters.length));
-  let n = Math.max(options.size || 0, longest, 6, Math.ceil(Math.sqrt(total / preset.density)));
+  let n = Math.max(options.size || 0, longest, MIN_SIZE, Math.ceil(Math.sqrt(total / preset.density)));
 
   n = Math.min(n, maxSize);
   for (; n <= maxSize; n++) {
