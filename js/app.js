@@ -164,24 +164,32 @@ function syncWordClasses() {
   }
 }
 
-// Hollow capsule (stadium outline) around a found word.
-function rings(w, pos, cls, color, idx) {
-  const r = 0.44 - (idx % 3) * 0.05; // slightly different sizes so overlapping finds stay visible
-  const L = w.letters.length - 1;
-  const x1 = pos.x + 0.5, y1 = pos.y + 0.5;
+// Hollow capsule (stadium outline) around a word. `level` shrinks it a bit
+// for each earlier capsule it overlaps, so nested finds (ICE inside THRICE) stay visible.
+function capsule(parent, pos, len, level, cls, color) {
+  const r = Math.max(0.2, 0.46 - level * 0.07);
+  const L = len - 1;
   const d = Math.hypot(pos.dx * L, pos.dy * L);
   const deg = (Math.atan2(pos.dy, pos.dx) * 180) / Math.PI;
-  els.foundLines.append(svg('rect', {
+  parent.append(svg('rect', {
     x: -r, y: -r, width: d + 2 * r, height: 2 * r, rx: r, ry: r,
-    transform: `translate(${x1} ${y1}) rotate(${deg})`, class: cls, stroke: color,
+    transform: `translate(${pos.x + 0.5} ${pos.y + 0.5}) rotate(${deg})`, class: cls, stroke: color,
   }));
 }
 
 function renderLines() {
   els.foundLines.innerHTML = '';
+  const drawn = [];
+  const draw = (w, pos, cls, color) => {
+    const cells = new Set();
+    for (let i = 0; i < w.letters.length; i++) cells.add((pos.y + pos.dy * i) * app.puzzle.size + pos.x + pos.dx * i);
+    const level = drawn.filter((o) => [...cells].some((c) => o.has(c))).length;
+    drawn.push(cells);
+    capsule(els.foundLines, pos, w.letters.length, level, cls, color);
+  };
   app.puzzle.words.forEach((w, i) => {
-    if (app.found.has(i)) rings(w, app.found.get(i), 'found', colorFor(i), i);
-    else if (app.missed.has(i)) rings(w, w, 'missed', '#fff', i);
+    if (app.found.has(i)) draw(w, app.found.get(i), 'found', colorFor(i));
+    else if (app.missed.has(i)) draw(w, w, 'missed', '#fff');
   });
 }
 
@@ -225,12 +233,18 @@ function updateEnd(e) {
 }
 
 function drawSel(bad = false) {
-  const l = els.selLine;
-  if (!sel) { l.setAttribute('visibility', 'hidden'); return; }
-  l.setAttribute('x1', sel.sx + 0.5); l.setAttribute('y1', sel.sy + 0.5);
-  l.setAttribute('x2', sel.ex + 0.5); l.setAttribute('y2', sel.ey + 0.5);
-  l.setAttribute('class', 'sel' + (bad ? ' bad' : ''));
-  l.setAttribute('visibility', 'visible');
+  const r = els.selLine;
+  if (!sel) { r.setAttribute('visibility', 'hidden'); return; }
+  const dx = Math.sign(sel.ex - sel.sx), dy = Math.sign(sel.ey - sel.sy);
+  const d = Math.hypot(sel.ex - sel.sx, sel.ey - sel.sy);
+  const deg = (Math.atan2(dy, dx) * 180) / Math.PI;
+  const rad = 0.46;
+  r.setAttribute('x', -rad); r.setAttribute('y', -rad);
+  r.setAttribute('width', d + 2 * rad); r.setAttribute('height', 2 * rad);
+  r.setAttribute('rx', rad); r.setAttribute('ry', rad);
+  r.setAttribute('transform', `translate(${sel.sx + 0.5} ${sel.sy + 0.5}) rotate(${deg})`);
+  r.setAttribute('class', 'sel' + (bad ? ' bad' : ''));
+  r.setAttribute('visibility', 'visible');
 }
 
 els.board.addEventListener('pointerdown', (e) => {
