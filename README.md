@@ -34,8 +34,10 @@ rebuilds `puzzles/index.json` automatically.
 
 Every legal position/direction is scored (crossings, direction balance, even
 coverage, edge/crowding penalties, random noise) and each attempt rolls its own
-random "style", so puzzles don't settle into one pattern. Hard mode favors
-backward/diagonal words and adds decoy fragments. Every word is guaranteed to
+random "style", so puzzles don't settle into one pattern. Filler letters come from the words
+themselves (no stray Zs), plus decoys: word chunks, words with one letter changed,
+and two words stitched together. Hard mode favors backward/diagonal words and
+adds the most decoys. Every word is guaranteed to
 appear at least once; any occurrence counts when found (e.g. ICE hidden inside ICE CREAM).
 
 ## Deploy

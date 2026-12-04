@@ -103,3 +103,38 @@ test('big lists grow the grid instead of failing', () => {
   const p = generatePuzzle(words, { seed: 5, difficulty: 'medium' });
   assert.ok(p.words.length >= 60);
 });
+
+test('filler letters are logical: no rare letters unless a word uses them', () => {
+  const common = new Set('EATOINSR');
+  for (const t of themes) for (const diff of Object.keys(DIFFICULTIES)) for (let seed = 1; seed <= 10; seed++) {
+    const p = generatePuzzle(t.words, { seed, difficulty: diff });
+    const allowed = new Set(p.words.flatMap((w) => [...w.letters]));
+    for (const c of p.grid.join('')) assert.ok(allowed.has(c) || common.has(c), `${t.theme}/${diff}/${seed}: stray ${c}`);
+  }
+  // Ocean has no Z/J/X and so never gets one
+  const p = generatePuzzle(themes.find((t) => t.theme === 'Ocean').words, { seed: 4, difficulty: 'hard' });
+  assert.ok(!/[ZJX]/.test(p.grid.join('')));
+});
+
+test('hard puzzles contain decoys (words missing/changed letters), easy mostly none', () => {
+  const near = (p, w) => {
+    // count grid spots that match the word with exactly one letter off (not the word itself)
+    const L = w.letters; let c = 0;
+    for (let y = 0; y < p.size; y++) for (let x = 0; x < p.size; x++) for (const d of DIRECTIONS) {
+      const ex = x + d.dx * (L.length - 1), ey = y + d.dy * (L.length - 1);
+      if (ex < 0 || ey < 0 || ex >= p.size || ey >= p.size) continue;
+      let diff = 0;
+      for (let i = 0; i < L.length && diff < 2; i++) if (p.grid[y + d.dy * i][x + d.dx * i] !== L[i]) diff++;
+      if (diff === 1) c++;
+    }
+    return c;
+  };
+  let hard = 0, easy = 0;
+  for (let seed = 1; seed <= 10; seed++) {
+    const ph = generatePuzzle(themes[0].words, { seed, difficulty: 'hard' });
+    const pe = generatePuzzle(themes[0].words, { seed, difficulty: 'easy' });
+    hard += ph.words.reduce((a, w) => a + near(ph, w), 0);
+    easy += pe.words.reduce((a, w) => a + near(pe, w), 0);
+  }
+  assert.ok(hard > easy, `hard ${hard} vs easy ${easy}`);
+});

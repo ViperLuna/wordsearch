@@ -32,22 +32,24 @@ export const DIRECTIONS = [
   { name: 'SW', dx: -1, dy: 1 },
 ];
 
-// dirs: weight per direction (0/missing = not allowed). decoys: fragments per word.
+// dirs: weight per direction (0/missing = not allowed).
+// decoys: fake word pieces per real word; near/blend: share of decoys that are
+// 'one letter off' words / two words stitched together (the rest are fragments).
 export const DIFFICULTIES = {
   easy: {
     density: 0.42,
     dirs: { E: 1, S: 1, SE: 1, NE: 0.6 },
-    decoys: 0,
+    decoys: 0.15, near: 0, blend: 0,
   },
   medium: {
     density: 0.55,
     dirs: { E: 0.7, S: 0.8, SE: 1, NE: 1, W: 1, N: 1, NW: 1, SW: 1 },
-    decoys: 0.2,
+    decoys: 0.6, near: 0.25, blend: 0.25,
   },
   hard: {
     density: 0.68,
     dirs: { E: 0.5, S: 0.5, SE: 0.7, NE: 1, W: 1.3, N: 1.3, NW: 1.4, SW: 1.4 },
-    decoys: 0.6,
+    decoys: 1.1, near: 0.4, blend: 0.3,
   },
 };
 
@@ -132,22 +134,30 @@ function overlapValue(o) {
   return 1.6 - 0.5 * (o - 2);
 }
 
+// Filler letters come from the puzzle's own words (plus first letters get extra
+// weight, since those are what the eye hunts for). Letters that aren't in any
+// word only appear if they're very common, and then rarely: no stray Zs.
+const COMMON = new Set('EATOINSR');
 function buildPool(words, rng) {
-  const counts = {};
-  let total = 0;
-  for (const w of words) for (const c of w.letters) { counts[c] = (counts[c] || 0) + 1; total++; }
+  const counts = {}, firsts = {};
+  for (const w of words) {
+    firsts[w.letters[0]] = (firsts[w.letters[0]] || 0) + 1;
+    for (const c of w.letters) counts[c] = (counts[c] || 0) + 1;
+  }
   const letters = Object.keys(ENGLISH);
-  const weights = letters.map((c) => ENGLISH[c] * 0.5 + ((counts[c] || 0) / total) * 100 * 0.5);
+  const weights = letters.map((c) =>
+    counts[c] ? counts[c] + 1.5 * (firsts[c] || 0) : COMMON.has(c) ? ENGLISH[c] * 0.04 : 0
+  );
   const sum = weights.reduce((a, b) => a + b, 0);
   return (exclude) => {
-    for (let tries = 0; tries < 20; tries++) {
+    for (let tries = 0; tries < 30; tries++) {
       let r = rng() * sum;
       for (let i = 0; i < letters.length; i++) {
         r -= weights[i];
         if (r <= 0) { if (letters[i] !== exclude) return letters[i]; break; }
       }
     }
-    return exclude === 'A' ? 'B' : 'A';
+    return exclude === 'E' ? 'T' : 'E';
   };
 }
 
@@ -156,15 +166,11 @@ function fillGrid(cells, n, placed, words, preset, active, rng) {
   for (let i = 0; i < cells.length; i++) if (cells[i]) fixed[i] = 1;
   const pick = buildPool(words, rng);
 
-  // Decoys: fragments of real words (never the whole word) in empty space.
-  const decoyCount = Math.round(words.length * preset.decoys);
-  for (let k = 0; k < decoyCount; k++) {
-    const w = words[Math.floor(rng() * words.length)].letters;
-    if (w.length < 4) continue;
-    const m = 3 + Math.floor(rng() * (w.length - 3)); // 3..len-1
-    const start = Math.floor(rng() * (w.length - m + 1));
-    const frag = w.slice(start, start + m);
-    for (let t = 0; t < 30; t++) {
+  // Decoys: broken copies of real words to fool the eye. Only ever placed in
+  // empty cells, and never an exact copy of a word (that would be a real find).
+  const placeString = (str) => {
+    const m = str.length;
+    for (let t = 0; t < 60; t++) {
       const d = active[Math.floor(rng() * active.length)];
       const x = Math.floor(rng() * n);
       const y = Math.floor(rng() * n);
@@ -176,11 +182,42 @@ function fillGrid(cells, n, placed, words, preset, active, rng) {
       if (!ok) continue;
       for (let i = 0; i < m; i++) {
         const idx = (y + d.dy * i) * n + x + d.dx * i;
-        cells[idx] = frag[i];
+        cells[idx] = str[i];
         fixed[idx] = 1;
       }
-      break;
+      return true;
     }
+    return false;
+  };
+  const isWord = (str) => words.some((w) => w.letters === str || [...w.letters].reverse().join('') === str);
+  const decoyCount = Math.round(words.length * preset.decoys);
+  const pickWord = () => words[Math.floor(rng() * words.length)].letters;
+  for (let k = 0; k < decoyCount; k++) {
+    const r = rng();
+    let str = '';
+    if (r < preset.near) {
+      // the word with one inner letter swapped: CHEETAH -> CHEETAN
+      const w = pickWord();
+      if (w.length < 4) continue;
+      const i = 1 + Math.floor(rng() * (w.length - 2));
+      str = w.slice(0, i) + pick(w[i]) + w.slice(i + 1);
+    } else if (r < preset.near + preset.blend && words.length > 1) {
+      // front of one word + back of another: GUITAR + MELODY -> GUITODY
+      const a = pickWord(), b = pickWord();
+      if (a === b) continue;
+      const ia = Math.max(2, Math.ceil(a.length / 2) + Math.floor(rng() * 2) - 1);
+      const ib = Math.max(2, Math.ceil(b.length / 2) + Math.floor(rng() * 2) - 1);
+      str = a.slice(0, ia) + b.slice(b.length - ib);
+    } else {
+      // a chunk of a word, never the whole thing
+      const w = pickWord();
+      if (w.length < 4) continue;
+      const m = 3 + Math.floor(rng() * (w.length - 3)); // 3..len-1
+      const start = Math.floor(rng() * (w.length - m + 1));
+      str = w.slice(start, start + m);
+    }
+    if (str.length < 3 || str.length > n || isWord(str)) continue;
+    placeString(str);
   }
 
   for (let i = 0; i < cells.length; i++) if (!cells[i]) cells[i] = pick();
