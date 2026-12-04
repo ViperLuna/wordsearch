@@ -46,6 +46,8 @@ rebuilds `puzzles/index.json` automatically.
 - **PC (wide + tall screen):** the grid is on the left and the full word list sits beside it.
 - The largest grid is 20x20 (`MAX_SIZE` in `js/generator.js`). Bigger word lists get a random subset that fits.
 
+**Random theme:** the second entry picks one whole theme at random each time you start a puzzle (never the one you just played).
+
 ## Generator (`js/generator.js`)
 
 Every legal position/direction is scored (crossings, direction balance, even

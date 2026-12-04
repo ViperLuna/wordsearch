@@ -15,6 +15,7 @@ const els = {
 };
 
 const POTPOURRI = 'potpourri';
+const RANDOM = 'random'; // a different whole theme each puzzle
 const POTPOURRI_WORDS = 15; // words drawn per mixed puzzle
 
 const app = {
@@ -59,6 +60,7 @@ async function loadIndex() {
 function fillThemeSelect() {
   els.themeSelect.innerHTML = '';
   els.themeSelect.add(new Option('Potpourri (random mix)', POTPOURRI));
+  els.themeSelect.add(new Option('Random theme', RANDOM));
   for (const t of app.index) els.themeSelect.add(new Option(`${t.theme} (${t.count})`, t.id));
   const ids = Object.keys(app.customs);
   if (ids.length) {
@@ -87,8 +89,17 @@ async function potpourriTheme() {
   return { theme: 'Potpourri', description: '', wordsPerPuzzle: POTPOURRI_WORDS, words };
 }
 
+// Picks one whole theme at random (not the one just played).
+async function randomTheme() {
+  const all = [...app.index.map((t) => t.id), ...Object.keys(app.customs)];
+  const choices = all.length > 1 ? all.filter((id) => id !== app.lastRandom) : all;
+  app.lastRandom = choices[Math.floor(Math.random() * choices.length)];
+  return getTheme(app.lastRandom);
+}
+
 async function getTheme(id) {
   if (id === POTPOURRI) return potpourriTheme();
+  if (id === RANDOM) return randomTheme();
   if (app.customs[id]) return app.customs[id];
   if (app.cache.has(id)) return app.cache.get(id);
   const entry = app.index.find((t) => t.id === id);
@@ -526,7 +537,7 @@ window.addEventListener('pagehide', () => { if (app.puzzle) persist(); });
     return;
   }
   const saved = store.get('game', null);
-  if (saved?.puzzle && (saved.themeId === POTPOURRI || app.index.some((t) => t.id === saved.themeId) || app.customs[saved.themeId])) {
+  if (saved?.puzzle && (saved.themeId === POTPOURRI || saved.themeId === RANDOM || app.index.some((t) => t.id === saved.themeId) || app.customs[saved.themeId])) {
     app.themeId = saved.themeId;
     app.difficulty = saved.difficulty;
     els.diffSelect.value = app.difficulty;
