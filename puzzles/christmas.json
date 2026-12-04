@@ -1,0 +1,21 @@
+{
+  "version": 1,
+  "theme": "Christmas",
+  "description": "Ho ho ho.",
+  "wordsPerPuzzle": 25,
+  "words": [
+    "Mistletoe", "Ornament", "Tinsel", "Wreath", "Garland", "Stocking", "Nutcracker", "Nativity",
+    "Poinsettia", "Candle", "Santa", "Reindeer", "Rudolph", "Sleigh", "Chimney", "Workshop",
+    "Elves", "Snowman", "Scrooge", "Gingerbread", "Eggnog", "Peppermint", "Fruitcake", "Caroling",
+    "Presents", "Yuletide", "December",
+
+    "Holly", "Ivy", "Angel", "Manger", "Star", "Carol", "Cocoa", "Cookies",
+    "Candy Cane", "Fireplace", "Snowflake", "Mittens", "Scarf", "Gifts", "Wrapping", "Bow",
+    "Jingle Bells", "Bells", "Frosty", "Grinch", "Noel", "Advent", "Yule Log", "Evergreen",
+    "Lights", "Tree", "Stable", "Shepherd", "Magi", "Frankincense", "Myrrh", "Naughty",
+    "Nice", "Toys", "Sled", "Midnight", "Mrs Claus", "Dasher", "Dancer", "Prancer",
+    "Vixen", "Comet", "Cupid", "Donner", "Blitzen", "Stuffing", "Cranberry", "Mince Pie",
+    "Wishlist", "North Pole", "Jolly", "Merry", "Festive", "Carolers", "Fir", "Pine",
+    "Joy"
+  ]
+}

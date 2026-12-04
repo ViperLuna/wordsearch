@@ -1,0 +1,20 @@
+{
+  "version": 1,
+  "theme": "Valentine's Day",
+  "description": "Be mine.",
+  "wordsPerPuzzle": 25,
+  "words": [
+    "Cupid", "Heart", "Arrow", "Roses", "Doves", "Ribbon", "Lace", "Kerchief",
+    "Chocolate", "Candy", "Truffles", "Bouquet", "Jewelry", "Perfume", "Diamond", "Card",
+    "Teddy", "Plush", "Balloons", "Romance", "Valentine", "February", "Sweetheart", "Admirer",
+    "Soulmate", "Affection", "Devotion", "Cherish", "Embrace", "Proposal",
+
+    "Love", "Hug", "Kiss", "Xoxo", "Crush", "Date", "Flowers", "Tulips",
+    "Lilies", "Candlelight", "Dinner", "Champagne", "Wine", "Fondue", "Strawberries", "Cupcake",
+    "Gift", "Poem", "Sonnet", "Serenade", "Sweetie", "Beloved", "Darling", "Dearest",
+    "Adore", "Passion", "Romantic", "Wedding", "Ring", "Engagement", "Paramour", "Lover",
+    "Flirt", "Courting", "Be Mine", "Pink", "Lovebirds", "Love Letter", "Love Song", "Heartbeat",
+    "Heartthrob", "Sugar", "Honeymoon", "Sweet Talk", "Tenderness", "Fancy", "Enchanted", "Smitten",
+    "Infatuated", "Besotted", "Cuddle", "Snuggle", "Mistletoe", "Chocolates", "Hearts"
+  ]
+}

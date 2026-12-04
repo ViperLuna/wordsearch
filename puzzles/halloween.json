@@ -1,0 +1,20 @@
+{
+  "version": 1,
+  "theme": "Halloween",
+  "description": "Trick or treat.",
+  "wordsPerPuzzle": 25,
+  "words": [
+    "Vampire", "Werewolf", "Zombie", "Skeleton", "Mummy", "Ghost", "Witch", "Goblin",
+    "Frankenstein", "Scarecrow", "Pumpkin", "Jack-o-Lantern", "Cauldron", "Broomstick", "Cobweb", "Graveyard",
+    "Tombstone", "Coffin", "Black Cat", "Spider", "Bat", "Costume", "Candy", "October",
+    "Haunted", "Spooky", "Trick", "Treat", "Masquerade",
+
+    "Ghoul", "Banshee", "Wraith", "Specter", "Phantom", "Poltergeist", "Gargoyle", "Warlock",
+    "Skull", "Bones", "Crypt", "Cemetery", "Casket", "Fog", "Full Moon", "Owl",
+    "Raven", "Crow", "Toad", "Potion", "Spell", "Curse", "Hex", "Lantern",
+    "Mask", "Bobbing", "Apple", "Cider", "Hayride", "Corn Maze", "Fright", "Scream",
+    "Eerie", "Creepy", "Monster", "Dracula", "Cackle", "Candy Corn", "Trick or Treat", "Midnight",
+    "Shadow", "Bonfire", "Moonlight", "Nightmare", "Sorceress", "Zombie Walk", "Pillowcase", "Hocus Pocus",
+    "Wicked", "Gruesome", "Macabre", "Undead", "Reaper", "Vampire Bat", "Spiderweb", "Thriller"
+  ]
+}

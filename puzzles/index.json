@@ -13,10 +13,22 @@
       "count": 62
     },
     {
+      "id": "christmas",
+      "file": "christmas.json",
+      "theme": "Christmas",
+      "count": 84
+    },
+    {
       "id": "electronics",
       "file": "electronics.json",
       "theme": "Electronic Devices",
       "count": 72
+    },
+    {
+      "id": "halloween",
+      "file": "halloween.json",
+      "theme": "Halloween",
+      "count": 85
     },
     {
       "id": "wood",
@@ -77,6 +89,12 @@
       "file": "transparency.json",
       "theme": "Transparency",
       "count": 56
+    },
+    {
+      "id": "valentines",
+      "file": "valentines.json",
+      "theme": "Valentine's Day",
+      "count": 85
     },
     {
       "id": "winter",
