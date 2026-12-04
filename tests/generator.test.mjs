@@ -1,7 +1,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readdirSync, readFileSync } from 'node:fs';
-import { generatePuzzle, prepareWords, DIFFICULTIES, DIRECTIONS } from '../js/generator.js';
+import { generatePuzzle, prepareWords, DIFFICULTIES, DIRECTIONS, MAX_SIZE } from '../js/generator.js';
 import { parseTheme } from '../js/theme.js';
 
 const themes = readdirSync(new URL('../puzzles/', import.meta.url))
@@ -98,11 +98,24 @@ test('edge cases: palindromes, spaces, substrings, duplicates, tiny lists', () =
   assert.ok(generatePuzzle(['CAT', 'DOG', 'BIRD'], { seed: 1 }).size === 8);
 });
 
-test('big lists grow the grid instead of failing', () => {
-  const words = themes.flatMap((t) => t.words).filter((w) => typeof w === 'string').slice(0, 70);
-  const p = generatePuzzle(words, { seed: 5, difficulty: 'medium' });
-  assert.ok(p.words.length >= 60);
+test('big lists are trimmed to fit the largest grid, with a different random pick each time', () => {
+  const words = themes.flatMap((t) => t.words).filter((w) => typeof w === 'string');
+  assert.ok(words.length > 60);
+  const picks = new Set();
+  for (let seed = 1; seed <= 8; seed++) {
+    const p = generatePuzzle(words, { seed, difficulty: 'medium' });
+    assert.ok(p.size <= MAX_SIZE, `size ${p.size}`);
+    assert.ok(p.words.length >= 20 && p.words.length < words.length, `used ${p.words.length}`);
+    assert.equal(p.available, prepareWords(words).words.length); // duplicates counted once
+    for (const w of p.words) assert.equal(wordAt(p, w), w.letters);
+    picks.add(p.words.map((w) => w.letters).sort().join());
+  }
+  assert.equal(picks.size, 8);
+  // a list that fits is used whole
+  const small = themes[0].words;
+  assert.equal(generatePuzzle(small, { seed: 1 }).words.length, small.length);
 });
+
 
 test('filler letters are logical: no rare letters unless a word uses them', () => {
   const common = new Set('EATOINSR');

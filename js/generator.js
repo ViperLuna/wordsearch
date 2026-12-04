@@ -20,6 +20,7 @@
 //     of a word are fine: any occurrence the player finds counts.
 
 export const MIN_SIZE = 8; // smallest grid we ever make
+export const MAX_SIZE = 20; // largest grid we ever make (letters stay readable)
 
 export const DIRECTIONS = [
   { name: 'E', dx: 1, dy: 0 },
@@ -80,7 +81,7 @@ export function normalizeWord(raw) {
 const reverse = (s) => [...s].reverse().join('');
 
 /** Clean a raw word list. Entries may be strings or {word, ...extra}. */
-export function prepareWords(entries, maxSize = 30) {
+export function prepareWords(entries, maxSize = MAX_SIZE) {
   const warnings = [];
   const seen = new Set();
   const items = [];
@@ -326,26 +327,14 @@ function attempt(words, n, preset, rng) {
   return { cells, placed, quality };
 }
 
-/**
- * @param entries  array of strings or {word, hint?, ...}
- * @param options  { seed, difficulty, size (minimum), maxSize, theme }
- */
-export function generatePuzzle(entries, options = {}) {
-  const maxSize = options.maxSize ?? 30;
-  const difficulty = DIFFICULTIES[options.difficulty] ? options.difficulty : 'medium';
-  const preset = DIFFICULTIES[difficulty];
-  const seed = options.seed ?? (Math.random() * 2 ** 32) >>> 0;
-  const rng = mulberry32(seed);
-
-  const { words, warnings } = prepareWords(entries, maxSize);
-  if (!words.length) throw new Error('No usable words in this list.');
-
+function sizeFor(words, preset, minSize = 0) {
   const total = words.reduce((a, w) => a + w.letters.length, 0);
   const longest = Math.max(...words.map((w) => w.letters.length));
-  let n = Math.max(options.size || 0, longest, MIN_SIZE, Math.ceil(Math.sqrt(total / preset.density)));
+  return Math.max(minSize, longest, MIN_SIZE, Math.ceil(Math.sqrt(total / preset.density)));
+}
 
-  n = Math.min(n, maxSize);
-  for (; n <= maxSize; n++) {
+function buildGrid(words, n0, maxSize, preset, rng) {
+  for (let n = Math.min(n0, maxSize); n <= maxSize; n++) {
     let best = null;
     let successes = 0;
     for (let t = 0; t < 40 && successes < 6; t++) {
@@ -354,10 +343,46 @@ export function generatePuzzle(entries, options = {}) {
       successes++;
       if (!best || res.quality > best.quality) best = res;
     }
-    if (best) {
+    if (best) return { n, best };
+  }
+  return null;
+}
+
+/**
+ * @param entries  array of strings or {word, hint?, ...}
+ * @param options  { seed, difficulty, size (minimum), maxSize, theme }
+ *
+ * If the list is too big for the largest grid, a random selection (driven by
+ * the seed, so every puzzle differs) is used: as many words as fit.
+ */
+export function generatePuzzle(entries, options = {}) {
+  const maxSize = Math.min(options.maxSize ?? MAX_SIZE, MAX_SIZE);
+  const difficulty = DIFFICULTIES[options.difficulty] ? options.difficulty : 'medium';
+  const preset = DIFFICULTIES[difficulty];
+  const seed = options.seed ?? (Math.random() * 2 ** 32) >>> 0;
+  const rng = mulberry32(seed);
+
+  const prepared = prepareWords(entries, maxSize);
+  const warnings = prepared.warnings;
+  if (!prepared.words.length) throw new Error('No usable words in this list.');
+  const available = prepared.words.length;
+
+  // Random order, so a long list yields a different subset every time.
+  const pool = [...prepared.words];
+  for (let i = pool.length - 1; i > 0; i--) {
+    const j = Math.floor(rng() * (i + 1));
+    [pool[i], pool[j]] = [pool[j], pool[i]];
+  }
+  // Trim to what the largest grid can hold, then drop more only if a pick won't pack.
+  while (pool.length > 1 && sizeFor(pool, preset) > maxSize) pool.pop();
+
+  for (;;) {
+    const built = buildGrid(pool, sizeFor(pool, preset, options.size || 0), maxSize, preset, rng);
+    if (built) {
+      const { n, best } = built;
       const rows = [];
       for (let y = 0; y < n; y++) rows.push(best.cells.slice(y * n, y * n + n).join(''));
-      const outWords = words.map((w) => {
+      const outWords = pool.map((w) => {
         const p = best.placed.find((q) => q.letters === w.letters);
         const { word, ...extra } = w.meta;
         return {
@@ -366,8 +391,9 @@ export function generatePuzzle(entries, options = {}) {
           ...(extra.hint ? { hint: extra.hint } : {}),
         };
       });
-      return { theme: options.theme || '', seed, difficulty, size: n, grid: rows, words: outWords, warnings };
+      return { theme: options.theme || '', seed, difficulty, size: n, grid: rows, words: outWords, available, warnings };
     }
+    if (pool.length <= 1) throw new Error('Could not fit these words into a grid.');
+    pool.pop();
   }
-  throw new Error('Could not fit these words into a grid. Try fewer or shorter words.');
 }
