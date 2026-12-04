@@ -146,7 +146,11 @@ function renderBoard() {
 
 function renderWords() {
   els.wordList.innerHTML = '';
-  app.puzzle.words.forEach((w, i) => {
+  // Shown A-Z; data.index still points at the puzzle's own word order.
+  const order = app.puzzle.words.map((w, i) => i).sort((a, b) =>
+    app.puzzle.words[a].display.localeCompare(app.puzzle.words[b].display));
+  order.forEach((i) => {
+    const w = app.puzzle.words[i];
     const li = document.createElement('li');
     li.textContent = w.display;
     if (w.hint) li.title = w.hint;

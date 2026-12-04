@@ -19,6 +19,12 @@
       "count": 20
     },
     {
+      "id": "vacuum",
+      "file": "vacuum.json",
+      "theme": "Things With a Vacuum",
+      "count": 16
+    },
+    {
       "id": "winter",
       "file": "winter.json",
       "theme": "Winter",
