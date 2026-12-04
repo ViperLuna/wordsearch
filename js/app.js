@@ -212,17 +212,27 @@ function pointerCell(e) {
   return { fx, fy };
 }
 
+// Direction lock: pick one of 8 directions once the drag is ~2/3 of a cell long,
+// then hold it until the finger clearly veers (past the sector edge + a margin).
 function updateEnd(e) {
   const n = app.puzzle.size;
   const { fx, fy } = pointerCell(e);
   const dx = fx - (sel.sx + 0.5);
   const dy = fy - (sel.sy + 0.5);
-  if (Math.hypot(dx, dy) < 0.4) { sel.ex = sel.sx; sel.ey = sel.sy; return; }
-  const a = Math.round(Math.atan2(dy, dx) / (Math.PI / 4));
-  const ux = Math.round(Math.cos((a * Math.PI) / 4));
-  const uy = Math.round(Math.sin((a * Math.PI) / 4));
-  let steps = Math.round((dx * ux + dy * uy) / (ux * ux + uy * uy));
-  steps = Math.max(0, steps);
+  const dist = Math.hypot(dx, dy);
+  if (dist < 0.4) { sel.ex = sel.sx; sel.ey = sel.sy; sel.a = undefined; return; }
+  const ang = Math.atan2(dy, dx) / (Math.PI / 4); // in 45-degree units, -4..4
+  if (sel.a === undefined) {
+    if (dist < 0.65) { sel.ex = sel.sx; sel.ey = sel.sy; return; }
+    sel.a = Math.round(ang);
+  } else {
+    let diff = Math.abs(ang - sel.a) % 8;
+    if (diff > 4) diff = 8 - diff;
+    if (diff > 0.72) sel.a = Math.round(ang); // 0.5 = sector edge, +0.22 (~10deg) hysteresis
+  }
+  const ux = Math.round(Math.cos((sel.a * Math.PI) / 4));
+  const uy = Math.round(Math.sin((sel.a * Math.PI) / 4));
+  let steps = Math.max(0, Math.round((dx * ux + dy * uy) / (ux * ux + uy * uy)));
   while (steps > 0) {
     const ex = sel.sx + ux * steps, ey = sel.sy + uy * steps;
     if (ex >= 0 && ey >= 0 && ex < n && ey < n) break;
