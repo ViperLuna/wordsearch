@@ -1,0 +1,17 @@
+{
+  "version": 1,
+  "theme": "Music Genres",
+  "description": "Pick a lane.",
+  "wordsPerPuzzle": 25,
+  "words": [
+    "Rock", "Rap", "Jazz", "Funk", "Soul", "Folk", "Punk", "Blues", "Disco", "Metal",
+    "Indie", "Swing", "Opera", "EDM", "Techno", "Trance", "House", "Dubstep", "Ambient",
+    "Synthwave", "Instrumental", "Reggae", "Salsa", "Tango", "Country", "Gospel", "Grunge",
+    "Bluegrass", "Classical", "Zydeco", "Ska", "Trap", "Alternative", "New Age",
+
+    "Pop", "Hip Hop", "Emo", "Latin", "Polka", "Motown", "Bossa Nova", "Dancehall", "Drill",
+    "Grime", "Lofi", "Hardcore", "Shoegaze", "Americana", "Celtic", "Bebop", "Ragtime",
+    "Choral", "Chillwave", "Garage", "Industrial", "Psychedelic", "Progressive", "Afrobeat",
+    "Flamenco", "Calypso", "Mariachi", "Honky Tonk", "Doo Wop", "Orchestral"
+  ]
+}

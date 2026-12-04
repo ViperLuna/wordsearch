@@ -13,6 +13,12 @@
       "count": 20
     },
     {
+      "id": "genres",
+      "file": "genres.json",
+      "theme": "Music Genres",
+      "count": 64
+    },
+    {
       "id": "ocean",
       "file": "ocean.json",
       "theme": "Ocean",
