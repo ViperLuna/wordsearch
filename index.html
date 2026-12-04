@@ -11,8 +11,8 @@
   <header class="top">
     <h1>Word<span>Search</span></h1>
     <div class="controls">
-      <label>Theme <select id="themeSelect"></select></label>
-      <label>Difficulty
+      <label><span>Theme</span> <select id="themeSelect"></select></label>
+      <label><span>Difficulty</span>
         <select id="diffSelect">
           <option value="easy">Easy</option>
           <option value="medium" selected>Medium</option>
@@ -34,19 +34,23 @@
         <span id="progress"></span>
         <span id="timer">0:00</span>
       </div>
-      <ul id="wordList" class="wordbox" aria-label="Words to find"></ul>
-      <div id="board" class="board" aria-label="Word search grid">
-        <div id="cells" class="cells"></div>
-        <svg id="overlay" class="overlay" aria-hidden="true">
-          <g id="foundLines"></g>
-          <rect id="selLine" class="sel" visibility="hidden"></rect>
-        </svg>
+      <div class="play">
+        <div class="wordwrap">
+          <ul id="wordList" class="wordbox" role="button" tabindex="0" aria-expanded="false" aria-label="Words to find (tap to expand)"></ul>
+        </div>
+        <div id="board" class="board" aria-label="Word search grid">
+          <div id="cells" class="cells"></div>
+          <svg id="overlay" class="overlay" aria-hidden="true">
+            <g id="foundLines"></g>
+            <rect id="selLine" class="sel" visibility="hidden"></rect>
+          </svg>
+        </div>
       </div>
-      <div class="actions">
+      <div class="below">
         <button id="hintBtn">Hint</button>
         <button id="giveUpBtn">Give up</button>
+        <span id="stats" class="stats"></span>
       </div>
-      <p id="stats" class="stats"></p>
     </section>
   </main>
 

@@ -32,6 +32,12 @@ rebuilds `puzzles/index.json` automatically.
 
 **Potpourri:** the first entry in the theme picker pools every word from every theme (built-in and loaded), removes duplicates, and draws 15 random words for a themeless grid. New theme files feed it automatically.
 
+## Layout
+
+- **Phone / small screen:** the word list is a compact box above the grid showing only the words still to find (a "+N more" chip when they don't all fit). Tap it to open the full list over the grid; found words are struck through. The grid is sized so list + grid fit with no scrolling.
+- **PC (wide + tall screen):** the grid is on the left and the full word list sits beside it.
+- The largest grid is 20x20 (`MAX_SIZE` in `js/generator.js`). Bigger word lists get a random subset that fits.
+
 ## Generator (`js/generator.js`)
 
 Every legal position/direction is scored (crossings, direction balance, even

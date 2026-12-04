@@ -29,6 +29,7 @@ const app = {
   elapsed: 0,
   hints: 0,
   done: false,
+  listOpen: false,
   last: performance.now(),
 };
 let sel = null;
@@ -170,29 +171,96 @@ function renderBoard() {
   els.themeTitle.textContent = app.puzzle.theme;
 }
 
+// Word box. Collapsed: only words still to find, limited to a few rows with a
+// "+N more" chip. Open: every word (found ones struck through), overlaying the grid.
+// PC layout (wide + tall screen): full word list in a side panel, no collapsing.
+const desktopMQ = window.matchMedia('(min-width: 900px) and (min-height: 600px)');
+desktopMQ.addEventListener('change', () => { app.listOpen = false; if (app.puzzle) renderWords(); });
+
+const maxRows = () => (window.innerHeight < 760 ? 2 : 3);
+
 function renderWords() {
-  els.wordList.innerHTML = '';
-  // Shown A-Z; data.index still points at the puzzle's own word order.
+  const desktop = desktopMQ.matches;
+  const open = !desktop && app.listOpen;
+  const box = els.wordList;
+  box.innerHTML = '';
+  box.classList.toggle('open', open);
+  box.setAttribute('aria-expanded', desktop ? 'true' : open);
+  box.style.setProperty('--rows', maxRows());
+  els.wordList.parentElement.style.setProperty('--rows', maxRows());
+  // Shown A-Z; data-i still points at the puzzle's own word order.
   const order = app.puzzle.words.map((w, i) => i).sort((a, b) =>
     app.puzzle.words[a].display.localeCompare(app.puzzle.words[b].display));
-  order.forEach((i) => {
+  const shown = order.filter((i) => open || desktop || !app.found.has(i));
+  for (const i of shown) {
     const w = app.puzzle.words[i];
     const li = document.createElement('li');
     li.textContent = w.display;
     if (w.hint) li.title = w.hint;
     li.dataset.i = i;
-    els.wordList.append(li);
-  });
-  syncWordClasses();
-}
-
-function syncWordClasses() {
-  for (const li of els.wordList.children) {
-    const i = Number(li.dataset.i);
     li.classList.toggle('found', app.found.has(i));
     li.classList.toggle('missed', app.missed.has(i));
+    box.append(li);
+  }
+  const chip = document.createElement('li');
+  chip.className = 'chip';
+  if (desktop) {
+    // side panel shows everything
+  } else if (open) {
+    chip.textContent = '\u25B4 close';
+    box.append(chip);
+  } else if (!shown.length) {
+    chip.textContent = 'All found! \u25BE';
+    box.append(chip);
+  } else {
+    truncateWords(chip);
+  }
+  fitBoard();
+}
+
+function truncateWords(chip) {
+  const lis = [...els.wordList.children];
+  const rows = (items) => new Set(items.map((l) => l.offsetTop)).size;
+  const rowsAllowed = maxRows();
+  if (rows(lis) <= rowsAllowed) return;
+  chip.hidden = false;
+  els.wordList.append(chip);
+  for (let keep = lis.length - 1; keep > 0; keep--) {
+    lis.forEach((l, i) => { l.hidden = i >= keep; });
+    chip.textContent = `+${lis.length - keep} more \u25BE`;
+    if (rows([...lis.slice(0, keep), chip]) <= rowsAllowed) return;
   }
 }
+
+function syncWordClasses() { renderWords(); }
+
+function setListOpen(open) {
+  if (desktopMQ.matches || app.listOpen === open) return;
+  app.listOpen = open;
+  renderWords();
+}
+els.wordList.addEventListener('click', () => setListOpen(!app.listOpen));
+els.wordList.addEventListener('keydown', (e) => {
+  if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); setListOpen(!app.listOpen); }
+  if (e.key === 'Escape') setListOpen(false);
+});
+// tapping anywhere else (including starting a drag on the grid) closes it
+document.addEventListener('pointerdown', (e) => {
+  if (app.listOpen && !els.wordList.contains(e.target)) setListOpen(false);
+});
+
+// Size the grid to the space left on screen so list + grid fit without scrolling.
+function fitBoard() {
+  const stage = els.board.parentElement;
+  const top = els.board.getBoundingClientRect().top + window.scrollY;
+  const below = document.querySelector('.below').offsetHeight + 28;
+  const avail = window.innerHeight - top - below;
+  const sidePanel = desktopMQ.matches ? 330 : 0; // room for the word list beside the grid
+  const size = Math.max(220, Math.min(stage.clientWidth - sidePanel, avail, 820));
+  els.board.style.width = `${Math.floor(size)}px`;
+}
+window.addEventListener('resize', () => { if (app.puzzle) renderWords(); });
+window.addEventListener('orientationchange', () => setTimeout(() => app.puzzle && renderWords(), 200));
 
 // Hollow capsule (stadium outline) around a word. `level` shrinks it a bit
 // for each earlier capsule it overlaps, so nested finds (ICE inside THRICE) stay visible.
