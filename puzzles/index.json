@@ -43,6 +43,12 @@
       "count": 20
     },
     {
+      "id": "rpg",
+      "file": "rpg.json",
+      "theme": "RPG Characters",
+      "count": 82
+    },
+    {
       "id": "space",
       "file": "space.json",
       "theme": "Space",

@@ -1,0 +1,19 @@
+{
+  "version": 1,
+  "theme": "RPG Characters",
+  "description": "Roll for initiative.",
+  "wordsPerPuzzle": 25,
+  "words": [
+    "Cleric", "Paladin", "Rogue", "Wizard", "Warlock", "Sorcerer", "Barbarian", "Ranger",
+    "Druid", "Bard", "Monk", "Necromancer", "Alchemist", "Elf", "Dwarf", "Halfling", "Gnome",
+    "Orc", "Tiefling", "Dragonborn", "Centaur", "Thief", "Troglodyte", "Goblin", "Kobold",
+    "Gnoll", "Lich", "Mimic", "Minotaur", "Banshee", "Wyvern", "Ogre", "Troll",
+
+    "Fighter", "Artificer", "Assassin", "Knight", "Samurai", "Ninja", "Berserker", "Templar",
+    "Shaman", "Witch", "Summoner", "Illusionist", "Enchanter", "Battlemage", "Gladiator",
+    "Half-Orc", "Half-Elf", "Genasi", "Aasimar", "Goliath", "Tabaxi", "Kenku", "Lizardfolk",
+    "Harpy", "Gargoyle", "Golem", "Vampire", "Werewolf", "Zombie", "Skeleton", "Ghoul",
+    "Wraith", "Specter", "Hydra", "Chimera", "Basilisk", "Griffon", "Pixie", "Sprite",
+    "Satyr", "Naga", "Drider", "Treant", "Dryad", "Imp", "Demon", "Cultist", "Squire", "Healer"
+  ]
+}
