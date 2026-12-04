@@ -1,6 +1,12 @@
 {
   "themes": [
     {
+      "id": "added-to-food",
+      "file": "added-to-food.json",
+      "theme": "Added to Food",
+      "count": 74
+    },
+    {
       "id": "calendar",
       "file": "calendar.json",
       "theme": "Calendar",

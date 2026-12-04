@@ -1,0 +1,19 @@
+{
+  "version": 1,
+  "theme": "Added to Food",
+  "description": "Season to taste.",
+  "wordsPerPuzzle": 25,
+  "words": [
+    "Ketchup", "Mustard", "Mayo", "Relish", "Salsa", "Gravy", "Sriracha", "Ranch", "Syrup",
+    "Salt", "Pepper", "Garlic", "Cinnamon", "Paprika", "Oregano", "Basil", "Cilantro", "Nutmeg",
+    "Ginger", "Butter", "Cheese", "Croutons", "Bacon", "Sprinkles", "Frosting", "Honey",
+    "Sugar", "Olives", "Pickles",
+
+    "Vinegar", "Soy Sauce", "Wasabi", "Horseradish", "Teriyaki", "Barbecue", "Hot Sauce",
+    "Tabasco", "Aioli", "Pesto", "Hummus", "Guacamole", "Dressing", "Vinaigrette", "Cumin",
+    "Turmeric", "Thyme", "Rosemary", "Parsley", "Dill", "Chives", "Sage", "Cayenne", "Chili",
+    "Parmesan", "Whipped Cream", "Caramel", "Molasses", "Maple", "Jam", "Jelly", "Marshmallow",
+    "Sesame", "Onion", "Scallion", "Jalapeno", "Lemon", "Lime", "Capers", "Sauerkraut",
+    "Tartar Sauce", "Vanilla", "Cloves", "Mint", "Nuts"
+  ]
+}
