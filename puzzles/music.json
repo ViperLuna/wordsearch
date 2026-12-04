@@ -1,0 +1,10 @@
+{
+  "version": 1,
+  "theme": "Music",
+  "description": "Studio vibes.",
+  "words": [
+    "GUITAR", "DRUMS", "PIANO", "BASS", "MELODY", "RHYTHM", "CHORD", "TEMPO",
+    "LYRICS", "VERSE", "CHORUS", "BRIDGE", "HARMONY", "TREBLE", "SCALE", "RIFF",
+    "MIXER", "VOCAL", "BEAT", "TRACK"
+  ]
+}

@@ -1,0 +1,10 @@
+{
+  "name": "wordsearch",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node --test tests/*.test.mjs",
+    "index": "node scripts/build-index.mjs",
+    "serve": "node scripts/build-index.mjs && python3 -m http.server 8000"
+  }
+}

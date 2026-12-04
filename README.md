@@ -1,0 +1,43 @@
+# Word Search
+
+Static web app (no build step, no dependencies). Progress, settings, stats and
+any word lists you load are kept in `localStorage`.
+
+## Run locally
+
+```bash
+npm run serve   # http://localhost:8000  (needs a web server; file:// won't work)
+npm test        # generator tests
+```
+
+## Adding a theme
+
+Drop a JSON file in `puzzles/`. The deploy workflow (and `npm run index`)
+rebuilds `puzzles/index.json` automatically.
+
+```json
+{
+  "version": 1,
+  "theme": "Space",
+  "description": "Optional blurb.",
+  "wordsPerPuzzle": 15,
+  "words": ["MARS", { "word": "Black Hole", "hint": "Nothing escapes" }]
+}
+```
+
+- `words` entries are strings or objects (`hint` shows as a tooltip). Spaces/accents are fine; only A-Z go in the grid.
+- `wordsPerPuzzle` is optional: picks a random subset each puzzle.
+- Unknown fields are ignored, so the format can grow.
+- Players can also load a file from their device with **Load JSON**.
+
+## Generator (`js/generator.js`)
+
+Every legal position/direction is scored (crossings, direction balance, even
+coverage, edge/crowding penalties, random noise) and each attempt rolls its own
+random "style", so puzzles don't settle into one pattern. Hard mode favors
+backward/diagonal words and adds decoy fragments. Every word is verified to
+appear exactly once.
+
+## Deploy
+
+`.github/workflows/pages.yml` tests, builds and deploys to GitHub Pages on push to `main`.

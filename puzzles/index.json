@@ -1,0 +1,28 @@
+{
+  "themes": [
+    {
+      "id": "music",
+      "file": "music.json",
+      "theme": "Music",
+      "count": 20
+    },
+    {
+      "id": "ocean",
+      "file": "ocean.json",
+      "theme": "Ocean",
+      "count": 20
+    },
+    {
+      "id": "space",
+      "file": "space.json",
+      "theme": "Space",
+      "count": 20
+    },
+    {
+      "id": "winter",
+      "file": "winter.json",
+      "theme": "Winter",
+      "count": 18
+    }
+  ]
+}

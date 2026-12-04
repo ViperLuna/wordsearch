@@ -1,0 +1,10 @@
+{
+  "version": 1,
+  "theme": "Space",
+  "description": "Out there, past the ceiling.",
+  "words": [
+    "PLANET", "GALAXY", "COMET", "ORBIT", "NEBULA", "ROCKET", "METEOR", "ECLIPSE",
+    "SATURN", "JUPITER", "MARS", "VENUS", "PULSAR", "QUASAR", "COSMOS", "ASTEROID",
+    "GRAVITY", "MOON", "STAR", "SOLAR"
+  ]
+}

@@ -1,0 +1,373 @@
+import { generatePuzzle } from './generator.js';
+import { parseTheme, slugify } from './theme.js';
+import * as store from './storage.js';
+
+const $ = (id) => document.getElementById(id);
+const NS = 'http://www.w3.org/2000/svg';
+const els = {
+  themeSelect: $('themeSelect'), diffSelect: $('diffSelect'), newBtn: $('newBtn'),
+  loadBtn: $('loadBtn'), fileInput: $('fileInput'), board: $('board'), cells: $('cells'),
+  overlay: $('overlay'), foundLines: $('foundLines'), selLine: $('selLine'),
+  themeTitle: $('themeTitle'), progress: $('progress'), timer: $('timer'),
+  wordList: $('wordList'), hintBtn: $('hintBtn'), giveUpBtn: $('giveUpBtn'),
+  stats: $('stats'), winDialog: $('winDialog'), winText: $('winText'), winNext: $('winNext'),
+  toast: $('toast'),
+};
+
+const app = {
+  index: [],
+  customs: store.get('customThemes', {}), // id -> parsed theme
+  cache: new Map(),
+  themeId: null,
+  difficulty: 'medium',
+  puzzle: null,
+  found: new Map(), // word index -> true
+  missed: new Set(),
+  elapsed: 0,
+  hints: 0,
+  done: false,
+  last: performance.now(),
+};
+let sel = null;
+
+// ---------- helpers ----------
+function toast(msg, ms = 3000) {
+  els.toast.textContent = msg;
+  els.toast.classList.add('show');
+  clearTimeout(toast.t);
+  toast.t = setTimeout(() => els.toast.classList.remove('show'), ms);
+}
+const fmt = (s) => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, '0')}`;
+const colorFor = (i) => `hsl(${(i * 137.5) % 360} 85% 62%)`;
+const svg = (tag, attrs) => {
+  const e = document.createElementNS(NS, tag);
+  for (const [k, v] of Object.entries(attrs)) e.setAttribute(k, v);
+  return e;
+};
+
+// ---------- themes ----------
+async function loadIndex() {
+  const res = await fetch('puzzles/index.json', { cache: 'no-cache' });
+  if (!res.ok) throw new Error('Could not load puzzles/index.json');
+  app.index = (await res.json()).themes;
+}
+
+function fillThemeSelect() {
+  els.themeSelect.innerHTML = '';
+  for (const t of app.index) els.themeSelect.add(new Option(`${t.theme} (${t.count})`, t.id));
+  const ids = Object.keys(app.customs);
+  if (ids.length) {
+    const g = document.createElement('optgroup');
+    g.label = 'My lists';
+    for (const id of ids) g.append(new Option(app.customs[id].theme, id));
+    els.themeSelect.append(g);
+  }
+  if ([...els.themeSelect.options].some((o) => o.value === app.themeId)) els.themeSelect.value = app.themeId;
+  else app.themeId = els.themeSelect.value;
+}
+
+async function getTheme(id) {
+  if (app.customs[id]) return app.customs[id];
+  if (app.cache.has(id)) return app.cache.get(id);
+  const entry = app.index.find((t) => t.id === id);
+  if (!entry) throw new Error('Unknown theme');
+  const res = await fetch(`puzzles/${entry.file}`);
+  if (!res.ok) throw new Error(`Could not load ${entry.file}`);
+  const theme = parseTheme(await res.json());
+  app.cache.set(id, theme);
+  return theme;
+}
+
+// ---------- game lifecycle ----------
+async function newPuzzle() {
+  try {
+    const theme = await getTheme(app.themeId);
+    let entries = theme.words;
+    if (theme.wordsPerPuzzle && theme.wordsPerPuzzle < entries.length) {
+      entries = [...entries].sort(() => Math.random() - 0.5).slice(0, theme.wordsPerPuzzle);
+    }
+    const puzzle = generatePuzzle(entries, { difficulty: app.difficulty, theme: theme.theme });
+    if (puzzle.warnings.length) toast(puzzle.warnings[0] + (puzzle.warnings.length > 1 ? ` (+${puzzle.warnings.length - 1} more)` : ''), 5000);
+    startGame(puzzle, {});
+  } catch (err) {
+    toast(err.message, 5000);
+  }
+}
+
+function startGame(puzzle, s) {
+  app.puzzle = puzzle;
+  app.found = new Map((s.found || []).map((i) => [i, true]));
+  app.missed = new Set(s.missed || []);
+  app.elapsed = s.elapsed || 0;
+  app.hints = s.hints || 0;
+  app.done = !!s.done;
+  app.last = performance.now();
+  renderBoard();
+  renderWords();
+  renderLines();
+  updateStatus();
+  persist();
+}
+
+function persist() {
+  store.set('game', {
+    themeId: app.themeId, difficulty: app.difficulty, puzzle: app.puzzle,
+    found: [...app.found.keys()], missed: [...app.missed],
+    elapsed: app.elapsed, hints: app.hints, done: app.done,
+  });
+}
+
+function setSettings() {
+  store.set('settings', { themeId: app.themeId, difficulty: app.difficulty });
+}
+
+// ---------- rendering ----------
+function renderBoard() {
+  const { size: n, grid } = app.puzzle;
+  els.cells.style.setProperty('--n', n);
+  els.cells.innerHTML = '';
+  const frag = document.createDocumentFragment();
+  for (let y = 0; y < n; y++) for (let x = 0; x < n; x++) {
+    const d = document.createElement('div');
+    d.className = 'cell';
+    d.textContent = grid[y][x];
+    frag.append(d);
+  }
+  els.cells.append(frag);
+  els.overlay.setAttribute('viewBox', `0 0 ${n} ${n}`);
+  els.themeTitle.textContent = app.puzzle.theme;
+}
+
+function renderWords() {
+  els.wordList.innerHTML = '';
+  app.puzzle.words.forEach((w, i) => {
+    const li = document.createElement('li');
+    li.textContent = w.display;
+    if (w.hint) li.title = w.hint;
+    li.dataset.i = i;
+    els.wordList.append(li);
+  });
+  syncWordClasses();
+}
+
+function syncWordClasses() {
+  for (const li of els.wordList.children) {
+    const i = Number(li.dataset.i);
+    li.classList.toggle('found', app.found.has(i));
+    li.classList.toggle('missed', app.missed.has(i));
+  }
+}
+
+function lineFor(w, cls, color) {
+  const L = w.letters.length - 1;
+  return svg('line', {
+    x1: w.x + 0.5, y1: w.y + 0.5, x2: w.x + w.dx * L + 0.5, y2: w.y + w.dy * L + 0.5,
+    class: cls, stroke: color,
+  });
+}
+
+function renderLines() {
+  els.foundLines.innerHTML = '';
+  app.puzzle.words.forEach((w, i) => {
+    if (app.found.has(i)) els.foundLines.append(lineFor(w, 'found', colorFor(i)));
+    else if (app.missed.has(i)) els.foundLines.append(lineFor(w, 'missed', '#fff'));
+  });
+}
+
+function updateStatus() {
+  const total = app.puzzle.words.length;
+  els.progress.textContent = `${app.found.size} / ${total}`;
+  els.timer.textContent = fmt(app.elapsed);
+  const st = store.get('stats', { completed: 0, best: {} });
+  const best = st.best[`${app.themeId}:${app.difficulty}`];
+  els.stats.textContent = `Solved: ${st.completed}` + (best ? ` · Best here: ${fmt(best)}` : '');
+  els.hintBtn.disabled = els.giveUpBtn.disabled = app.done;
+}
+
+// ---------- selection ----------
+function pointerCell(e) {
+  const n = app.puzzle.size;
+  const r = els.cells.getBoundingClientRect();
+  const fx = ((e.clientX - r.left) / r.width) * n;
+  const fy = ((e.clientY - r.top) / r.height) * n;
+  return { fx, fy };
+}
+
+function updateEnd(e) {
+  const n = app.puzzle.size;
+  const { fx, fy } = pointerCell(e);
+  const dx = fx - (sel.sx + 0.5);
+  const dy = fy - (sel.sy + 0.5);
+  if (Math.hypot(dx, dy) < 0.4) { sel.ex = sel.sx; sel.ey = sel.sy; return; }
+  const a = Math.round(Math.atan2(dy, dx) / (Math.PI / 4));
+  const ux = Math.round(Math.cos((a * Math.PI) / 4));
+  const uy = Math.round(Math.sin((a * Math.PI) / 4));
+  let steps = Math.round((dx * ux + dy * uy) / (ux * ux + uy * uy));
+  steps = Math.max(0, steps);
+  while (steps > 0) {
+    const ex = sel.sx + ux * steps, ey = sel.sy + uy * steps;
+    if (ex >= 0 && ey >= 0 && ex < n && ey < n) break;
+    steps--;
+  }
+  sel.ex = sel.sx + ux * steps;
+  sel.ey = sel.sy + uy * steps;
+}
+
+function drawSel(bad = false) {
+  const l = els.selLine;
+  if (!sel) { l.setAttribute('visibility', 'hidden'); return; }
+  l.setAttribute('x1', sel.sx + 0.5); l.setAttribute('y1', sel.sy + 0.5);
+  l.setAttribute('x2', sel.ex + 0.5); l.setAttribute('y2', sel.ey + 0.5);
+  l.setAttribute('class', 'sel' + (bad ? ' bad' : ''));
+  l.setAttribute('visibility', 'visible');
+}
+
+els.board.addEventListener('pointerdown', (e) => {
+  if (app.done || !app.puzzle) return;
+  const n = app.puzzle.size;
+  const { fx, fy } = pointerCell(e);
+  if (fx < 0 || fy < 0 || fx >= n || fy >= n) return;
+  e.preventDefault();
+  els.board.setPointerCapture(e.pointerId);
+  sel = { sx: Math.floor(fx), sy: Math.floor(fy), ex: Math.floor(fx), ey: Math.floor(fy) };
+  drawSel();
+});
+els.board.addEventListener('pointermove', (e) => {
+  if (!sel) return;
+  updateEnd(e);
+  drawSel();
+});
+els.board.addEventListener('pointercancel', () => { sel = null; drawSel(); });
+els.board.addEventListener('pointerup', (e) => {
+  if (!sel) return;
+  updateEnd(e);
+  const done = sel;
+  const len = Math.max(Math.abs(done.ex - done.sx), Math.abs(done.ey - done.sy)) + 1;
+  const dx = Math.sign(done.ex - done.sx), dy = Math.sign(done.ey - done.sy);
+  let letters = '';
+  for (let i = 0; i < len; i++) letters += app.puzzle.grid[done.sy + dy * i][done.sx + dx * i];
+  const rev = [...letters].reverse().join('');
+  const idx = app.puzzle.words.findIndex((w, i) => !app.found.has(i) && (w.letters === letters || w.letters === rev));
+  if (idx >= 0 && len > 1) {
+    sel = null;
+    drawSel();
+    markFound(idx);
+  } else if (len > 1) {
+    drawSel(true);
+    setTimeout(() => { sel = null; drawSel(); }, 250);
+  } else {
+    sel = null;
+    drawSel();
+  }
+});
+
+function markFound(i) {
+  app.found.set(i, true);
+  app.missed.delete(i);
+  renderLines();
+  syncWordClasses();
+  updateStatus();
+  if (app.found.size === app.puzzle.words.length) win();
+  persist();
+}
+
+// ---------- win / hint / give up ----------
+function win() {
+  app.done = true;
+  const key = `${app.themeId}:${app.difficulty}`;
+  const st = store.get('stats', { completed: 0, best: {} });
+  st.completed++;
+  const t = Math.round(app.elapsed);
+  const isBest = !st.best[key] || t < st.best[key];
+  if (isBest) st.best[key] = t;
+  store.set('stats', st);
+  els.winText.textContent = `Time ${fmt(t)}, ${app.hints} hint${app.hints === 1 ? '' : 's'}.` + (isBest ? ' New personal best!' : '');
+  updateStatus();
+  persist();
+  setTimeout(() => els.winDialog.showModal(), 350);
+}
+
+els.winDialog.addEventListener('close', () => {
+  if (els.winDialog.returnValue === 'next') newPuzzle();
+});
+
+els.hintBtn.addEventListener('click', () => {
+  const left = app.puzzle.words.map((w, i) => i).filter((i) => !app.found.has(i));
+  if (!left.length || app.done) return;
+  const w = app.puzzle.words[left[Math.floor(Math.random() * left.length)]];
+  const cell = els.cells.children[w.y * app.puzzle.size + w.x];
+  cell.classList.add('hint');
+  setTimeout(() => cell.classList.remove('hint'), 2600);
+  app.hints++;
+  persist();
+});
+
+els.giveUpBtn.addEventListener('click', () => {
+  if (app.done || !confirm('Reveal all remaining words and end this puzzle?')) return;
+  app.puzzle.words.forEach((w, i) => { if (!app.found.has(i)) app.missed.add(i); });
+  app.done = true;
+  renderLines();
+  syncWordClasses();
+  updateStatus();
+  persist();
+});
+
+// ---------- controls ----------
+els.themeSelect.addEventListener('change', () => { app.themeId = els.themeSelect.value; setSettings(); newPuzzle(); });
+els.diffSelect.addEventListener('change', () => { app.difficulty = els.diffSelect.value; setSettings(); newPuzzle(); });
+els.newBtn.addEventListener('click', () => newPuzzle());
+els.loadBtn.addEventListener('click', () => els.fileInput.click());
+els.fileInput.addEventListener('change', async () => {
+  const file = els.fileInput.files[0];
+  els.fileInput.value = '';
+  if (!file) return;
+  try {
+    const theme = parseTheme(JSON.parse(await file.text()));
+    const id = `custom:${slugify(theme.theme)}`;
+    app.customs[id] = theme;
+    store.set('customThemes', app.customs);
+    app.themeId = id;
+    setSettings();
+    fillThemeSelect();
+    await newPuzzle();
+  } catch (err) {
+    toast(`Couldn't load that file: ${err.message}`, 5000);
+  }
+});
+
+// ---------- timer ----------
+setInterval(() => {
+  const now = performance.now();
+  if (app.puzzle && !app.done && !document.hidden) {
+    app.elapsed += (now - app.last) / 1000;
+    els.timer.textContent = fmt(app.elapsed);
+  }
+  app.last = now;
+}, 500);
+document.addEventListener('visibilitychange', () => { app.last = performance.now(); if (document.hidden && app.puzzle) persist(); });
+window.addEventListener('pagehide', () => { if (app.puzzle) persist(); });
+
+// ---------- boot ----------
+(async function init() {
+  const settings = store.get('settings', {});
+  app.difficulty = settings.difficulty || 'medium';
+  app.themeId = settings.themeId || null;
+  els.diffSelect.value = app.difficulty;
+  try {
+    await loadIndex();
+  } catch (err) {
+    toast(`${err.message}. Open this through a web server, not file://`, 8000);
+    return;
+  }
+  const saved = store.get('game', null);
+  if (saved?.puzzle && (app.index.some((t) => t.id === saved.themeId) || app.customs[saved.themeId])) {
+    app.themeId = saved.themeId;
+    app.difficulty = saved.difficulty;
+    els.diffSelect.value = app.difficulty;
+    fillThemeSelect();
+    startGame(saved.puzzle, saved);
+  } else {
+    fillThemeSelect();
+    await newPuzzle();
+  }
+})();

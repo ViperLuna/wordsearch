@@ -1,0 +1,91 @@
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import { readdirSync, readFileSync } from 'node:fs';
+import { generatePuzzle, prepareWords, DIFFICULTIES, DIRECTIONS } from '../js/generator.js';
+import { parseTheme } from '../js/theme.js';
+
+const themes = readdirSync(new URL('../puzzles/', import.meta.url))
+  .filter((f) => f.endsWith('.json') && f !== 'index.json')
+  .map((f) => parseTheme(JSON.parse(readFileSync(new URL(`../puzzles/${f}`, import.meta.url), 'utf8'))));
+
+function wordAt(p, w) {
+  let s = '';
+  for (let i = 0; i < w.letters.length; i++) s += p.grid[w.y + w.dy * i][w.x + w.dx * i];
+  return s;
+}
+
+function countOccurrences(p, letters) {
+  const keys = new Set();
+  const n = p.size;
+  for (let y = 0; y < n; y++) for (let x = 0; x < n; x++) for (const d of DIRECTIONS) {
+    const ex = x + d.dx * (letters.length - 1), ey = y + d.dy * (letters.length - 1);
+    if (ex < 0 || ey < 0 || ex >= n || ey >= n) continue;
+    let s = '';
+    for (let i = 0; i < letters.length; i++) s += p.grid[y + d.dy * i][x + d.dx * i];
+    if (s === letters) {
+      const a = y * n + x, b = ey * n + ex;
+      keys.add(a < b ? `${a}-${b}` : `${b}-${a}`);
+    }
+  }
+  return keys.size;
+}
+
+test('shipped themes have no word warnings', () => {
+  for (const t of themes) assert.deepEqual(prepareWords(t.words).warnings, [], t.theme);
+});
+
+test('every word is placed where claimed, exactly once, in all themes/difficulties', () => {
+  for (const t of themes) for (const diff of Object.keys(DIFFICULTIES)) for (let seed = 1; seed <= 15; seed++) {
+    const p = generatePuzzle(t.words, { seed, difficulty: diff });
+    for (const w of p.words) {
+      assert.equal(wordAt(p, w), w.letters, `${t.theme}/${diff}/${seed} ${w.letters} placement`);
+      assert.equal(countOccurrences(p, w.letters), 1, `${t.theme}/${diff}/${seed} ${w.letters} uniqueness`);
+    }
+    assert.ok(p.grid.every((r) => r.length === p.size) && p.grid.length === p.size);
+  }
+});
+
+test('same seed is deterministic, different seeds differ', () => {
+  const t = themes[0];
+  const a = generatePuzzle(t.words, { seed: 42 });
+  const b = generatePuzzle(t.words, { seed: 42 });
+  assert.deepEqual(a, b);
+  const grids = new Set();
+  for (let s = 0; s < 20; s++) grids.add(generatePuzzle(t.words, { seed: 100 + s }).grid.join('/'));
+  assert.equal(grids.size, 20);
+});
+
+test('medium/hard use lots of directions, not just forward ones', () => {
+  for (const diff of ['medium', 'hard']) {
+    let minDirs = 99, backward = 0, total = 0;
+    for (let seed = 1; seed <= 30; seed++) {
+      const p = generatePuzzle(themes[0].words, { seed, difficulty: diff });
+      const used = new Set(p.words.map((w) => w.dir));
+      minDirs = Math.min(minDirs, used.size);
+      for (const w of p.words) { total++; if (w.dx < 0 || w.dy < 0) backward++; }
+    }
+    assert.ok(minDirs >= 5, `${diff}: min distinct directions ${minDirs}`);
+    assert.ok(backward / total > 0.4, `${diff}: backward ratio ${backward / total}`);
+  }
+});
+
+test('grid stays compact', () => {
+  const p = generatePuzzle(themes[0].words, { seed: 7, difficulty: 'medium' });
+  assert.ok(p.size <= 16, `size ${p.size}`);
+});
+
+test('edge cases: palindromes, spaces, substrings, duplicates, tiny lists', () => {
+  const p = generatePuzzle(['Level', 'ICE CREAM', 'ICE', 'cream', 'cream', 'RADAR', 'Café', 'noon'], { seed: 3, difficulty: 'hard' });
+  const letters = p.words.map((w) => w.letters);
+  assert.ok(!letters.includes('ICE'));
+  assert.ok(letters.includes('ICECREAM') && letters.includes('CAFE'));
+  assert.ok(p.warnings.length >= 2);
+  for (const w of p.words) assert.equal(countOccurrences(p, w.letters), 1, w.letters);
+  assert.ok(generatePuzzle(['CAT', 'DOG', 'BIRD'], { seed: 1 }).size >= 6);
+});
+
+test('big lists grow the grid instead of failing', () => {
+  const words = themes.flatMap((t) => t.words).filter((w) => typeof w === 'string').slice(0, 70);
+  const p = generatePuzzle(words, { seed: 5, difficulty: 'medium' });
+  assert.ok(p.words.length >= 60);
+});
