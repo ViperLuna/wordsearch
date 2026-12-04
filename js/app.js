@@ -1,4 +1,4 @@
-import { generatePuzzle } from './generator.js';
+import { generatePuzzle, normalizeWord } from './generator.js';
 import { parseTheme, slugify } from './theme.js';
 import * as store from './storage.js';
 
@@ -13,6 +13,9 @@ const els = {
   stats: $('stats'), winDialog: $('winDialog'), winText: $('winText'), winNext: $('winNext'),
   toast: $('toast'), liveWord: $('liveWord'),
 };
+
+const POTPOURRI = 'potpourri';
+const POTPOURRI_WORDS = 15; // words drawn per mixed puzzle
 
 const app = {
   index: [],
@@ -54,6 +57,7 @@ async function loadIndex() {
 
 function fillThemeSelect() {
   els.themeSelect.innerHTML = '';
+  els.themeSelect.add(new Option('Potpourri (random mix)', POTPOURRI));
   for (const t of app.index) els.themeSelect.add(new Option(`${t.theme} (${t.count})`, t.id));
   const ids = Object.keys(app.customs);
   if (ids.length) {
@@ -66,7 +70,24 @@ function fillThemeSelect() {
   else app.themeId = els.themeSelect.value;
 }
 
+// Every word from every theme (built-in + mine), each word once.
+async function potpourriTheme() {
+  const all = [...app.index.map((t) => t.id), ...Object.keys(app.customs)];
+  const seen = new Set();
+  const words = [];
+  for (const id of all) {
+    for (const e of (await getTheme(id)).words) {
+      const key = normalizeWord(typeof e === 'string' ? e : e?.word ?? '');
+      if (key.length < 3 || seen.has(key)) continue;
+      seen.add(key);
+      words.push(e);
+    }
+  }
+  return { theme: 'Potpourri', description: '', wordsPerPuzzle: POTPOURRI_WORDS, words };
+}
+
 async function getTheme(id) {
+  if (id === POTPOURRI) return potpourriTheme();
   if (app.customs[id]) return app.customs[id];
   if (app.cache.has(id)) return app.cache.get(id);
   const entry = app.index.find((t) => t.id === id);
@@ -84,7 +105,12 @@ async function newPuzzle() {
     const theme = await getTheme(app.themeId);
     let entries = theme.words;
     if (theme.wordsPerPuzzle && theme.wordsPerPuzzle < entries.length) {
-      entries = [...entries].sort(() => Math.random() - 0.5).slice(0, theme.wordsPerPuzzle);
+      entries = [...entries];
+      for (let i = entries.length - 1; i > 0; i--) { // Fisher-Yates shuffle
+        const j = Math.floor(Math.random() * (i + 1));
+        [entries[i], entries[j]] = [entries[j], entries[i]];
+      }
+      entries = entries.slice(0, theme.wordsPerPuzzle);
     }
     const puzzle = generatePuzzle(entries, { difficulty: app.difficulty, theme: theme.theme });
     if (puzzle.warnings.length) toast(puzzle.warnings[0] + (puzzle.warnings.length > 1 ? ` (+${puzzle.warnings.length - 1} more)` : ''), 5000);
@@ -432,7 +458,7 @@ window.addEventListener('pagehide', () => { if (app.puzzle) persist(); });
     return;
   }
   const saved = store.get('game', null);
-  if (saved?.puzzle && (app.index.some((t) => t.id === saved.themeId) || app.customs[saved.themeId])) {
+  if (saved?.puzzle && (saved.themeId === POTPOURRI || app.index.some((t) => t.id === saved.themeId) || app.customs[saved.themeId])) {
     app.themeId = saved.themeId;
     app.difficulty = saved.difficulty;
     els.diffSelect.value = app.difficulty;

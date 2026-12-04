@@ -30,6 +30,8 @@ rebuilds `puzzles/index.json` automatically.
 - Unknown fields are ignored, so the format can grow.
 - Players can also load a file from their device with **Load JSON**.
 
+**Potpourri:** the first entry in the theme picker pools every word from every theme (built-in and loaded), removes duplicates, and draws 15 random words for a themeless grid. New theme files feed it automatically.
+
 ## Generator (`js/generator.js`)
 
 Every legal position/direction is scored (crossings, direction balance, even
