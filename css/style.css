@@ -27,15 +27,16 @@ button.primary { background: var(--accent); color: #0b0e1a; border-color: var(--
 .live.bad { color: #ff5d6c; }
 .live.dim { color: var(--muted); font-size: 1.1rem; letter-spacing: .05em; }
 
-main { display: flex; flex-wrap: wrap; gap: 20px; justify-content: center; align-items: flex-start; padding: 16px; }
-.stage { display: flex; flex-direction: column; gap: 8px; }
+main { display: flex; justify-content: center; padding: 10px 16px 16px; }
+.stage { display: flex; flex-direction: column; gap: 10px; width: min(94vw, 700px); align-items: stretch; }
 .statusbar { display: flex; justify-content: space-between; gap: 12px; color: var(--muted); font-size: .95rem; }
 .statusbar strong { color: var(--text); }
 
 .board {
   position: relative;
-  width: min(94vw, calc(100vh - 190px), 700px);
-  min-width: 260px;
+  width: min(100%, calc(100dvh - 330px));
+  min-width: min(100%, 260px);
+  align-self: center;
   aspect-ratio: 1;
   container-type: inline-size;
   background: var(--panel);
@@ -59,13 +60,18 @@ main { display: flex; flex-wrap: wrap; gap: 20px; justify-content: center; align
 .overlay rect.sel { stroke: var(--accent); stroke-width: .12; opacity: .9; }
 .overlay rect.sel.bad { stroke: #ff5d6c; }
 
-.side { width: min(94vw, 280px); background: var(--panel); border: 1px solid var(--line); border-radius: 14px; padding: 14px; }
-#wordList { list-style: none; margin: 0 0 12px; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(110px, 1fr)); gap: 4px 10px; font-weight: 600; letter-spacing: .5px; }
-#wordList li { padding: 2px 0; }
-#wordList li.found { color: var(--muted); text-decoration: line-through; text-decoration-thickness: 2px; }
-#wordList li.missed { color: #ff8c97; }
-.actions { display: flex; gap: 8px; }
-.stats { color: var(--muted); font-size: .85rem; margin: 12px 0 0; min-height: 1.2em; }
+/* Word list: rounded box above the grid, all caps, wide gaps, wraps left to right */
+.wordbox {
+  list-style: none; margin: 0; padding: 12px 16px;
+  display: flex; flex-wrap: wrap; justify-content: center; gap: 6px 1.7em;
+  background: var(--panel); border: 1px solid var(--line); border-radius: 14px;
+  font-weight: 700; letter-spacing: .08em; text-transform: uppercase; font-size: .95rem;
+}
+.wordbox li.found { color: var(--muted); text-decoration: line-through; text-decoration-thickness: 2px; }
+.wordbox li.missed { color: #ff8c97; }
+#themeTitle { text-transform: uppercase; letter-spacing: .08em; }
+.actions { display: flex; gap: 8px; justify-content: center; }
+.stats { color: var(--muted); font-size: .85rem; margin: 0; min-height: 1.2em; text-align: center; }
 
 dialog { background: var(--panel); color: var(--text); border: 1px solid var(--line); border-radius: 14px; padding: 20px 24px; max-width: 360px; }
 dialog::backdrop { background: rgba(0,0,0,.6); }

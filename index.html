@@ -34,6 +34,7 @@
         <span id="progress"></span>
         <span id="timer">0:00</span>
       </div>
+      <ul id="wordList" class="wordbox" aria-label="Words to find"></ul>
       <div id="board" class="board" aria-label="Word search grid">
         <div id="cells" class="cells"></div>
         <svg id="overlay" class="overlay" aria-hidden="true">
@@ -41,17 +42,12 @@
           <rect id="selLine" class="sel" visibility="hidden"></rect>
         </svg>
       </div>
-    </section>
-
-    <aside class="side">
-      <h2>Find these</h2>
-      <ul id="wordList"></ul>
       <div class="actions">
         <button id="hintBtn">Hint</button>
         <button id="giveUpBtn">Give up</button>
       </div>
       <p id="stats" class="stats"></p>
-    </aside>
+    </section>
   </main>
 
   <dialog id="winDialog">
