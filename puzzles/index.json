@@ -13,6 +13,12 @@
       "count": 62
     },
     {
+      "id": "electronics",
+      "file": "electronics.json",
+      "theme": "Electronic Devices",
+      "count": 72
+    },
+    {
       "id": "wood",
       "file": "wood.json",
       "theme": "Made of Wood",

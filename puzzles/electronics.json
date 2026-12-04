@@ -1,0 +1,20 @@
+{
+  "version": 1,
+  "theme": "Electronic Devices",
+  "description": "Plug it in.",
+  "wordsPerPuzzle": 25,
+  "words": [
+    "Laptop", "Smartphone", "Tablet", "Desktop", "Monitor", "Keyboard", "Printer", "Scanner",
+    "Router", "Modem", "Smartwatch", "E-Reader", "Television", "Console", "Headphones",
+    "Speaker", "Soundbar", "Projector", "Camera", "Camcorder", "Drone", "Microphone",
+    "Turntable", "Microwave", "Thermostat", "Blender", "Toaster", "Calculator", "Flashlight",
+    "Walkman", "Discman",
+
+    "Mouse", "Charger", "Hard Drive", "Flash Drive", "Webcam", "Headset", "Earbuds", "Gamepad",
+    "Joystick", "Remote", "Radio", "Walkie Talkie", "Pager", "Doorbell", "Smoke Detector",
+    "Alarm Clock", "Refrigerator", "Dishwasher", "Dryer", "Vacuum", "Fan", "Heater",
+    "Air Conditioner", "Coffee Maker", "Rice Cooker", "Air Fryer", "Hair Dryer", "Shaver",
+    "Boombox", "Jukebox", "Record Player", "Cassette", "Stereo", "Amplifier", "Synthesizer",
+    "Metal Detector", "Laser Pointer", "Hoverboard", "Telephone", "Typewriter", "Adapter"
+  ]
+}
