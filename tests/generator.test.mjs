@@ -138,3 +138,9 @@ test('hard puzzles contain decoys (words missing/changed letters), easy mostly n
   }
   assert.ok(hard > easy, `hard ${hard} vs easy ${easy}`);
 });
+
+test('words under 3 letters are silently ignored', () => {
+  const p = generatePuzzle(['A', 'to', 'I-', '', 'CAT', 'DOG', 'BIRD'], { seed: 1 });
+  assert.deepEqual(p.words.map((w) => w.letters).sort(), ['BIRD', 'CAT', 'DOG']);
+  assert.deepEqual(p.warnings, []);
+});

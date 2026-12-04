@@ -88,10 +88,7 @@ export function prepareWords(entries, maxSize = 30) {
     const obj = typeof e === 'string' ? { word: e } : e || {};
     const display = String(obj.word ?? '').trim();
     const letters = normalizeWord(display);
-    if (letters.length < 3) {
-      warnings.push(`"${display}" skipped (needs at least 3 letters).`);
-      continue;
-    }
+    if (letters.length < 3) continue; // too short to be a fair word: silently ignored
     if (letters.length > maxSize) {
       warnings.push(`"${display}" skipped (longer than ${maxSize} letters).`);
       continue;
