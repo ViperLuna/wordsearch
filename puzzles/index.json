@@ -7,6 +7,12 @@
       "count": 62
     },
     {
+      "id": "wood",
+      "file": "wood.json",
+      "theme": "Made of Wood",
+      "count": 76
+    },
+    {
       "id": "music",
       "file": "music.json",
       "theme": "Music",

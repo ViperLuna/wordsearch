@@ -1,0 +1,18 @@
+{
+  "version": 1,
+  "theme": "Made of Wood",
+  "description": "Knock on it.",
+  "wordsPerPuzzle": 25,
+  "words": [
+    "Bookshelf", "Cabinet", "Table", "Chair", "Dresser", "Stool", "Bench", "Cradle", "Crib",
+    "Deck", "Fence", "Pencil", "Toothpick", "Chopsticks", "Bat", "Canoe", "Paddle", "Barrel",
+    "Crate", "Ladder", "Mallet", "Clogs", "Spoon", "Guitar", "Violin", "Fiddle", "Cello",
+    "Piano", "Drum", "Counter", "Floor", "Coffin",
+
+    "Bed", "Desk", "Door", "Plank", "Log", "Beam", "Rafter", "Shingle", "Staircase", "Banister",
+    "Rocking Chair", "Easel", "Frame", "Broom", "Rolling Pin", "Cutting Board", "Bowl", "Totem",
+    "Raft", "Rowboat", "Wagon", "Wheel", "Abacus", "Puppet", "Pinocchio", "Xylophone", "Marimba",
+    "Oboe", "Clarinet", "Recorder", "Cane", "Crutch", "Matchstick", "Clothespin", "Hanger",
+    "Coaster", "Birdhouse", "Doghouse", "Treehouse", "Cabin", "Pallet", "Sled", "Oar", "Yardstick"
+  ]
+}
