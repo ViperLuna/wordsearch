@@ -327,11 +327,15 @@ function attempt(words, n, preset, rng) {
   return { cells, placed, quality };
 }
 
-function sizeFor(words, preset, minSize = 0) {
+function sizeFor(words, density, minSize = 0) {
   const total = words.reduce((a, w) => a + w.letters.length, 0);
   const longest = Math.max(...words.map((w) => w.letters.length));
-  return Math.max(minSize, longest, MIN_SIZE, Math.ceil(Math.sqrt(total / preset.density)));
+  return Math.max(minSize, longest, MIN_SIZE, Math.ceil(Math.sqrt(total / density)));
 }
+
+// Densest packing we'll accept before dropping words from an oversized list.
+// (Easy prefers roomy grids, but at the size cap it packs tighter rather than lose words.)
+const TRIM_DENSITY = 0.6;
 
 function buildGrid(words, n0, maxSize, preset, rng) {
   for (let n = Math.min(n0, maxSize); n <= maxSize; n++) {
@@ -374,10 +378,11 @@ export function generatePuzzle(entries, options = {}) {
     [pool[i], pool[j]] = [pool[j], pool[i]];
   }
   // Trim to what the largest grid can hold, then drop more only if a pick won't pack.
-  while (pool.length > 1 && sizeFor(pool, preset) > maxSize) pool.pop();
+  const trimDensity = Math.max(preset.density, TRIM_DENSITY);
+  while (pool.length > 1 && sizeFor(pool, trimDensity) > maxSize) pool.pop();
 
   for (;;) {
-    const built = buildGrid(pool, sizeFor(pool, preset, options.size || 0), maxSize, preset, rng);
+    const built = buildGrid(pool, sizeFor(pool, preset.density, options.size || 0), maxSize, preset, rng);
     if (built) {
       const { n, best } = built;
       const rows = [];

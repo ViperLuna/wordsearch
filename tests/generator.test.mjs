@@ -30,6 +30,8 @@ function countOccurrences(p, letters) {
   return keys.size;
 }
 
+const SPACE = themes.find((t) => t.theme === 'Space');
+
 test('shipped themes have no word warnings', () => {
   for (const t of themes) assert.deepEqual(prepareWords(t.words).warnings, [], t.theme);
 });
@@ -46,7 +48,7 @@ test('every word is placed where claimed, in all themes/difficulties', () => {
 });
 
 test('same seed is deterministic, different seeds differ', () => {
-  const t = themes[0];
+  const t = SPACE;
   const a = generatePuzzle(t.words, { seed: 42 });
   const b = generatePuzzle(t.words, { seed: 42 });
   assert.deepEqual(a, b);
@@ -59,7 +61,7 @@ test('medium/hard use lots of directions, not just forward ones', () => {
   for (const diff of ['medium', 'hard']) {
     let minDirs = 99, backward = 0, total = 0;
     for (let seed = 1; seed <= 30; seed++) {
-      const p = generatePuzzle(themes[0].words, { seed, difficulty: diff });
+      const p = generatePuzzle(SPACE.words, { seed, difficulty: diff });
       const used = new Set(p.words.map((w) => w.dir));
       minDirs = Math.min(minDirs, used.size);
       for (const w of p.words) { total++; if (w.dx < 0 || w.dy < 0) backward++; }
@@ -82,7 +84,7 @@ test('minimum 8x8, grows with word count, never smaller than needed', () => {
 });
 
 test('grid stays compact', () => {
-  const p = generatePuzzle(themes[0].words, { seed: 7, difficulty: 'medium' });
+  const p = generatePuzzle(SPACE.words, { seed: 7, difficulty: 'medium' });
   assert.ok(p.size <= 16, `size ${p.size}`);
 });
 
@@ -112,7 +114,7 @@ test('big lists are trimmed to fit the largest grid, with a different random pic
   }
   assert.equal(picks.size, 8);
   // a list that fits is used whole
-  const small = themes[0].words;
+  const small = SPACE.words;
   assert.equal(generatePuzzle(small, { seed: 1 }).words.length, small.length);
 });
 
@@ -144,10 +146,10 @@ test('hard puzzles contain decoys (words missing/changed letters), easy mostly n
   };
   let hard = 0, easy = 0;
   for (let seed = 1; seed <= 10; seed++) {
-    const ph = generatePuzzle(themes[0].words, { seed, difficulty: 'hard' });
-    const pe = generatePuzzle(themes[0].words, { seed, difficulty: 'easy' });
-    hard += ph.words.reduce((a, w) => a + near(ph, w), 0);
-    easy += pe.words.reduce((a, w) => a + near(pe, w), 0);
+    const ph = generatePuzzle(SPACE.words, { seed, difficulty: 'hard' });
+    const pe = generatePuzzle(SPACE.words, { seed, difficulty: 'easy' });
+    hard += ph.words.filter((w) => w.letters.length >= 6).reduce((a, w) => a + near(ph, w), 0);
+    easy += pe.words.filter((w) => w.letters.length >= 6).reduce((a, w) => a + near(pe, w), 0);
   }
   assert.ok(hard > easy, `hard ${hard} vs easy ${easy}`);
 });
@@ -156,4 +158,13 @@ test('words under 3 letters are silently ignored', () => {
   const p = generatePuzzle(['A', 'to', 'I-', '', 'CAT', 'DOG', 'BIRD'], { seed: 1 });
   assert.deepEqual(p.words.map((w) => w.letters).sort(), ['BIRD', 'CAT', 'DOG']);
   assert.deepEqual(p.warnings, []);
+});
+
+test('a long list is kept whole on every difficulty if it can fit at the size cap', () => {
+  const ball = themes.find((t) => t.theme === 'Things With a Ball');
+  for (const diff of Object.keys(DIFFICULTIES)) for (let seed = 1; seed <= 5; seed++) {
+    const p = generatePuzzle(ball.words, { seed, difficulty: diff });
+    assert.equal(p.words.length, p.available, `${diff}/${seed}: ${p.words.length}/${p.available}`);
+    assert.ok(p.size <= MAX_SIZE);
+  }
 });

@@ -19,6 +19,12 @@
       "count": 20
     },
     {
+      "id": "ball",
+      "file": "ball.json",
+      "theme": "Things With a Ball",
+      "count": 26
+    },
+    {
       "id": "vacuum",
       "file": "vacuum.json",
       "theme": "Things With a Vacuum",
