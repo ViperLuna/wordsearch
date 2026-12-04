@@ -1,6 +1,12 @@
 {
   "themes": [
     {
+      "id": "calendar",
+      "file": "calendar.json",
+      "theme": "Calendar",
+      "count": 62
+    },
+    {
       "id": "music",
       "file": "music.json",
       "theme": "Music",

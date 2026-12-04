@@ -1,0 +1,20 @@
+{
+  "version": 1,
+  "theme": "Calendar",
+  "description": "Mark your dates.",
+  "wordsPerPuzzle": 24,
+  "words": [
+    "Month", "Year", "Week", "Day", "Date", "Weekend", "Weekday", "Fortnight", "Decade",
+    "Century", "Quarter", "Leap", "Season", "Holiday", "Almanac", "Schedule", "Agenda",
+    "Solstice", "Equinox", "Anniversary", "Birthday",
+
+    "January", "February", "March", "April", "May", "June", "July", "August",
+    "September", "October", "November", "December",
+
+    "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday",
+
+    "Today", "Tomorrow", "Yesterday", "Midnight", "Noon", "Deadline", "Appointment",
+    "Reminder", "Planner", "Epoch", "Millennium", "Semester", "Lunar", "Gregorian",
+    "Julian", "Daily", "Monthly", "Annual", "Era", "Eve", "Hour", "Minute"
+  ]
+}
