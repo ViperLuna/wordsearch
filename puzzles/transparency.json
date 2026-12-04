@@ -1,0 +1,17 @@
+{
+  "version": 1,
+  "theme": "Transparency",
+  "description": "See right through it.",
+  "wordsPerPuzzle": 25,
+  "words": [
+    "Window", "Glass", "Windshield", "Eyeglass", "Lens", "Aquarium", "Jar", "Bulb",
+    "Windscreen", "Hourglass", "Cellophane", "Acrylic", "Plexiglass", "Tape", "Overhead",
+    "Visor", "Water", "Ice", "Air", "Crystal", "Diamond", "Jellyfish", "Amber", "Quartz",
+    "Dewdrop", "Bottle",
+
+    "Prism", "Goggles", "Monocle", "Spectacles", "Periscope", "Telescope", "Microscope",
+    "Skylight", "Greenhouse", "Fishbowl", "Vase", "Tumbler", "Goblet", "Wineglass", "Beaker",
+    "Flask", "Test Tube", "Cling Wrap", "Polycarbonate", "Gel", "Sheer", "Clear", "Lucid",
+    "Translucent", "Invisible", "Pane", "Mist", "Raindrop", "Bubble", "Spyglass"
+  ]
+}

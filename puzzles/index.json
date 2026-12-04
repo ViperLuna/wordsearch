@@ -43,6 +43,12 @@
       "count": 16
     },
     {
+      "id": "transparency",
+      "file": "transparency.json",
+      "theme": "Transparency",
+      "count": 56
+    },
+    {
       "id": "winter",
       "file": "winter.json",
       "theme": "Winter",
