@@ -1,0 +1,24 @@
+{
+  "version": 1,
+  "theme": "Measurements",
+  "description": "How much, how far, how heavy.",
+  "wordsPerPuzzle": 25,
+  "words": [
+    "Inch", "Foot", "Yard", "Mile", "Meter", "Centimeter", "Kilometer", "Millimeter",
+    "Fathom", "League", "Light Year", "Ounce", "Pound", "Ton", "Gram", "Kilogram",
+    "Milligram", "Carat", "Cup", "Pint", "Quart", "Gallon", "Liter", "Teaspoon",
+    "Tablespoon", "Barrel", "Bushel", "Acre", "Hectare", "Knot", "Fahrenheit", "Celsius",
+    "Kelvin", "Decibel", "Watt", "Amp",
+
+    "Furlong", "Hand", "Span", "Cubit", "Rod", "Chain", "Nautical Mile", "Micron",
+    "Nanometer", "Angstrom", "Parsec", "Stone", "Dram", "Grain", "Troy Ounce", "Tonne",
+    "Microgram", "Fluid Ounce", "Gill", "Hogshead", "Firkin", "Peck", "Milliliter", "Pinch",
+    "Dash", "Square Foot", "Hertz", "Volt", "Ohm", "Joule", "Newton", "Pascal",
+    "Calorie", "Lumen", "Candela", "Mole", "Second", "Minute", "Hour", "Degree",
+    "Radian", "Byte", "Kilobyte", "Megabyte", "Gigabyte", "Terabyte", "Bit", "Dozen",
+    "Gross", "Score", "Mach", "Horsepower", "Kilowatt", "Megawatt", "Ampere", "Bar",
+    "Torr", "Decade", "Century", "Petabyte", "Nibble", "Pixel", "Megapixel", "Baud",
+    "Kilobit", "Megabit", "Gigabit", "Frame Rate", "Refresh Rate", "Dots Per Inch", "Megahertz", "Gigahertz",
+    "Bandwidth"
+  ]
+}
