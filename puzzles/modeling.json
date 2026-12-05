@@ -1,0 +1,21 @@
+{
+  "version": 1,
+  "theme": "Modeling",
+  "description": "Strike a pose, or sculpt one.",
+  "wordsPerPuzzle": 25,
+  "words": [
+    "Runway", "Catwalk", "Portfolio", "Photoshoot", "Magazine", "Supermodel", "Editorial", "Audition",
+    "Casting", "Agency", "Couture", "Wardrobe", "Makeup", "Backstage", "Spotlight", "Glamour",
+    "Pose", "Camera", "Sculpture", "Miniature", "Figurine", "Diorama", "Prototype", "Blueprint",
+    "Plastic", "Clay", "Wireframe", "Render", "Posture",
+
+    "Fashion Show", "Lookbook", "Headshot", "Comp Card", "Stylist", "Hairstylist", "Fitting", "Mannequin",
+    "Designer", "Campaign", "Billboard", "Photographer", "Lighting", "Strobe", "Flash", "Backdrop",
+    "Studio", "Retouch", "Silhouette", "Sculpt", "Chisel", "Armature", "Maquette", "Mold",
+    "Plaster", "Resin", "Polymer", "Balsa", "Lego", "Scale Model", "Model Train", "Model Kit",
+    "Hobby", "Glue", "Paint", "Airbrush", "Decal", "Mesh", "Polygon", "Vertex",
+    "Texture", "Shader", "Rig", "Animation", "CAD", "Simulation", "Mockup", "Template",
+    "Pattern", "Forecast", "Swimsuit", "Gown", "Heels", "Strut", "Pivot", "Smize",
+    "Cover Girl", "Role Model", "Lifelike", "Wax Figure", "Sketch", "Drafting", "Scaffold"
+  ]
+}
