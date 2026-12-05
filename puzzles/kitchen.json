@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "theme": "In the Kitchen",
+  "description": "Where the magic gets messy.",
+  "wordsPerPuzzle": 25,
+  "words": [
+    "Refrigerator", "Freezer", "Stove", "Oven", "Microwave", "Dishwasher", "Toaster", "Blender",
+    "Mixer", "Coffee Maker", "Kettle", "Crock-Pot", "Air Fryer", "Skillet", "Saucepan", "Stockpot",
+    "Wok", "Griddle", "Casserole", "Roaster", "Muffin Pan", "Baking Sheet", "Dutch Oven", "Steamer",
+    "Spatula", "Whisk", "Ladle", "Tongs", "Colander", "Strainer", "Grater", "Peeler",
+    "Rolling Pin", "Cutting Board", "Can Opener", "Corkscrew", "Measuring Cup", "Thermometer", "Magnet", "Timer",
+    "Funnel", "Masher", "Pantry", "Cabinet", "Drawer", "Countertop", "Sink", "Faucet",
+    "Sponge", "Dish Towel", "Apron", "Oven Mitt", "Tupperware", "Pitcher", "Platter", "Trivet",
+    "Cutlery", "Silverware", "Dish Soap",
+
+    "Range Hood", "Garbage Disposal", "Garbage Can", "Recycling Bin", "Dish Rack", "Lazy Susan", "Spice Rack", "Cookbook",
+    "Recipe", "Paper Towels", "Aluminum Foil", "Plastic Wrap", "Parchment Paper", "Food Processor", "Immersion Blender", "Stand Mixer",
+    "Hand Mixer", "Slow Cooker", "Instant Pot", "Pressure Cooker", "Rice Cooker", "Waffle Iron", "Panini Press", "Toaster Oven",
+    "Bread Maker", "Juicer", "Ice Maker", "Wine Rack", "Knife Block", "Chef's Knife", "Paring Knife", "Bread Knife",
+    "Cleaver", "Mortar and Pestle", "Mandoline", "Zester", "Garlic Press", "Pizza Cutter", "Pizza Stone", "Cake Pan",
+    "Pie Plate", "Cookie Sheet", "Cooling Rack", "Mixing Bowl", "Measuring Spoons", "Salt Shaker", "Pepper Mill", "Gravy Boat",
+    "Serving Spoon", "Teapot", "French Press", "Percolator", "Carafe", "Mug", "Plate", "Bowl",
+    "Saucer", "Fork", "Spoon", "Knife", "Chopsticks", "Placemat", "Tablecloth", "Oven Rack",
+    "Burner", "Cooktop", "Range", "Exhaust Fan", "Island", "Barstool", "Breakfast Nook", "Splatter Guard",
+    "Egg Timer", "Kitchen Scale", "Potholder", "Dish Drainer", "Soap Dispenser", "Backsplash"
+  ]
+}

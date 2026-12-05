@@ -1,0 +1,22 @@
+{
+  "version": 1,
+  "theme": "In the Bedroom",
+  "description": "Sweet dreams.",
+  "wordsPerPuzzle": 25,
+  "words": [
+    "Mattress", "Headboard", "Nightstand", "Dresser", "Wardrobe", "Closet", "Vanity", "Bunk",
+    "Bed Frame", "Hamper", "Mirror", "Comforter", "Pillow", "Pillowcase", "Blanket", "Quilt",
+    "Duvet", "Sheet", "Bedspread", "Canopy", "Alarm Clock", "Lamp", "Pajamas", "Charging Station",
+    "Slippers", "Bathrobe", "Hangers", "Curtains", "Rug", "Blinds", "Humidifier", "Books",
+    "Body Pillow",
+
+    "Fitted Sheet", "Flat Sheet", "Mattress Pad", "Mattress Topper", "Box Spring", "Footboard", "Bedpost", "Bedside Table",
+    "Throw Blanket", "Night Light", "Sleep Mask", "Earplugs", "White Noise Machine", "Diffuser", "Nightgown", "Robe",
+    "Socks", "Teddy Bear", "Stuffed Animal", "Diary", "Journal", "Jewelry Box", "Dressing Table", "Armoire",
+    "Chest of Drawers", "Clothes Hamper", "Shoe Rack", "Laundry Basket", "Ceiling Fan", "Window Seat", "Reading Light", "Phone Charger",
+    "Snooze", "Dreams", "Nap", "Insomnia", "Yawn", "Lullaby", "Bedtime Story", "Trundle",
+    "Daybed", "Cot", "Crib", "Air Mattress", "Murphy Bed", "Waterbed", "Four-Poster", "Mosquito Net",
+    "Electric Blanket", "Weighted Blanket", "Heating Pad", "Tissue Box", "Nightcap", "Bedroom Door", "Walk-In Closet", "Dust Ruffle",
+    "Bed Skirt", "Sham", "Throw Pillow", "Memory Foam", "Thread Count", "Bunk Bed"
+  ]
+}
