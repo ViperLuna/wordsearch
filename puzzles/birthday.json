@@ -1,0 +1,21 @@
+{
+  "version": 1,
+  "theme": "Birthday Party",
+  "description": "Make a wish.",
+  "wordsPerPuzzle": 25,
+  "words": [
+    "Balloons", "Streamers", "Confetti", "Banner", "Piñata", "Candles", "Invitation", "Decorations",
+    "Centerpiece", "Napkins", "Favors", "Cake", "Cupcake", "Ice Cream", "Sprinkles", "Pizza",
+    "Punch", "Candy", "Presents", "Gifts", "Wrapping", "Ribbon", "Celebrate", "Wish",
+    "Clown", "Magician", "Music", "Games", "Surprise", "Age", "Growth",
+
+    "Party Hat", "Noisemaker", "Horn", "Goodie Bag", "Loot Bag", "Photo Booth", "Karaoke", "Bounce House",
+    "Face Paint", "Balloon Animals", "Pin the Tail", "Musical Chairs", "Hide and Seek", "Tag", "Blow Out", "Sing",
+    "Happy Birthday", "Card", "Guest", "Host", "Invite", "RSVP", "Dessert", "Lemonade",
+    "Soda", "Juice", "Chips", "Dip", "Hot Dogs", "Burgers", "Frosting", "Icing",
+    "Birthday Boy", "Birthday Girl", "Milestone", "Sweet Sixteen", "Surprise Party", "Tablecloth", "Plates", "Cups",
+    "Forks", "Paper Plates", "Gift Bag", "Tissue Paper", "Bow", "Cheers", "Toast", "Dance",
+    "DJ", "Playlist", "Piñata Stick", "Candle Wish", "Cake Topper", "Birthday Song", "Year", "Fun",
+    "Laughter", "Friends", "Family"
+  ]
+}

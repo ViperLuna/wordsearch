@@ -1,0 +1,21 @@
+{
+  "version": 1,
+  "theme": "The Whole Loaf",
+  "description": "Fresh out of the oven.",
+  "wordsPerPuzzle": 25,
+  "words": [
+    "Sourdough", "Baguette", "Ciabatta", "Focaccia", "Brioche", "Rye", "Wheat", "Pumpernickel",
+    "Multigrain", "Cornbread", "Tortilla", "Pita", "Naan", "Flatbread", "Lavash", "Roti",
+    "Chapati", "Croissant", "Bagel", "Pretzel", "Challah", "Biscuit", "English Muffin", "Muffin",
+    "Scone", "Panettone",
+
+    "Soda Bread", "Matzo", "Injera", "Bao", "Arepa", "Paratha", "Bannock", "Crumpet",
+    "Batard", "Boule", "Loaf", "Crust", "Crumb", "Slice", "Yeast", "Flour",
+    "Dough", "Knead", "Proof", "Rise", "Bakery", "Toast", "Sandwich", "Garlic Bread",
+    "Breadstick", "Dinner Roll", "Hoagie", "Bun", "Hot Dog Bun", "Hamburger Bun", "Kaiser Roll", "Pretzel Roll",
+    "Danish", "Cinnamon Roll", "Monkey Bread", "Banana Bread", "Zucchini Bread", "Gluten", "Whole Grain", "Sprouted",
+    "Stollen", "Pandoro", "Bialy", "Fry Bread", "Johnnycake", "Hushpuppy", "Popover", "Grissini",
+    "Pain", "Demi Baguette", "Texas Toast", "French Toast", "Bread Bowl", "Pizza Dough", "Stuffing", "Crouton",
+    "Breadcrumb", "Butter", "Jam"
+  ]
+}

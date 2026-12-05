@@ -7,6 +7,12 @@
       "count": 74
     },
     {
+      "id": "birthday",
+      "file": "birthday.json",
+      "theme": "Birthday Party",
+      "count": 90
+    },
+    {
       "id": "boardgames",
       "file": "boardgames.json",
       "theme": "Board Games",
@@ -89,6 +95,12 @@
       "file": "space.json",
       "theme": "Space",
       "count": 20
+    },
+    {
+      "id": "bread",
+      "file": "bread.json",
+      "theme": "The Whole Loaf",
+      "count": 85
     },
     {
       "id": "climb",
