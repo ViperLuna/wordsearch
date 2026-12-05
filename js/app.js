@@ -124,7 +124,13 @@ async function newPuzzle() {
       }
       entries = entries.slice(0, theme.wordsPerPuzzle);
     }
+    if (app.difficulty === 'compact') {
+      // the compact search takes a moment; let the screen show a message before it starts
+      showLive('Building puzzle\u2026', 'dim');
+      await new Promise((r) => requestAnimationFrame(() => setTimeout(r, 30)));
+    }
     const puzzle = generatePuzzle(entries, { difficulty: app.difficulty, theme: theme.theme });
+    if (app.difficulty === 'compact') showLive('');
     if (puzzle.warnings.length) toast(puzzle.warnings[0] + (puzzle.warnings.length > 1 ? ` (+${puzzle.warnings.length - 1} more)` : ''), 5000);
     startGame(puzzle, {});
   } catch (err) {

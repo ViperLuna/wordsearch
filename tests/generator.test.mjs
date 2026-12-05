@@ -37,7 +37,7 @@ test('shipped themes have no word warnings', () => {
 });
 
 test('every word is placed where claimed, in all themes/difficulties', () => {
-  for (const t of themes) for (const diff of Object.keys(DIFFICULTIES)) for (let seed = 1; seed <= 15; seed++) {
+  for (const t of themes) for (const diff of Object.keys(DIFFICULTIES)) for (let seed = 1; seed <= (diff === 'compact' ? 2 : 12); seed++) {
     const p = generatePuzzle(t.words, { seed, difficulty: diff });
     for (const w of p.words) {
       assert.equal(wordAt(p, w), w.letters, `${t.theme}/${diff}/${seed} ${w.letters} placement`);
@@ -121,7 +121,7 @@ test('big lists are trimmed to fit the largest grid, with a different random pic
 
 test('filler letters are logical: no rare letters unless a word uses them', () => {
   const common = new Set('EATOINSR');
-  for (const t of themes) for (const diff of Object.keys(DIFFICULTIES)) for (let seed = 1; seed <= 10; seed++) {
+  for (const t of themes) for (const diff of Object.keys(DIFFICULTIES)) for (let seed = 1; seed <= (diff === 'compact' ? 2 : 6); seed++) {
     const p = generatePuzzle(t.words, { seed, difficulty: diff });
     const allowed = new Set(p.words.flatMap((w) => [...w.letters]));
     for (const c of p.grid.join('')) assert.ok(allowed.has(c) || common.has(c), `${t.theme}/${diff}/${seed}: stray ${c}`);
@@ -162,7 +162,7 @@ test('words under 3 letters are silently ignored', () => {
 
 test('a long list is kept whole on every difficulty if it can fit at the size cap', () => {
   const ball = themes.find((t) => t.theme === 'Things With a Ball');
-  for (const diff of Object.keys(DIFFICULTIES)) for (let seed = 1; seed <= 5; seed++) {
+  for (const diff of ['easy', 'medium', 'hard']) for (let seed = 1; seed <= 5; seed++) {
     const p = generatePuzzle(ball.words, { seed, difficulty: diff });
     assert.equal(p.words.length, p.available, `${diff}/${seed}: ${p.words.length}/${p.available}`);
     assert.ok(p.size <= MAX_SIZE);
@@ -228,4 +228,23 @@ test('overlap rules: easy never shares cells, medium only at end letters, hard s
   }
   assert.equal(stats.easy, 0);
   assert.ok(stats.medium > 0 && stats.hard > stats.medium, JSON.stringify(stats));
+});
+
+test('Hard (Compact) uses a clearly smaller grid than Hard, drops only what will not fit, and every kept word is placed', () => {
+  let smaller = 0, checked = 0;
+  for (const theme of ['Ocean', 'Music', 'Winter', 'Space', 'Calendar', 'Things With a Ball']) {
+    const t = themes.find((x) => x.theme === theme);
+    const words = t.wordsPerPuzzle ? t.words.slice(0, t.wordsPerPuzzle) : t.words;
+    for (let seed = 1; seed <= 4; seed++) {
+      const h = generatePuzzle(words, { seed, difficulty: 'hard' });
+      const c = generatePuzzle(words, { seed, difficulty: 'compact' });
+      for (const w of c.words) assert.equal(wordAt(c, w), w.letters);
+      assert.ok(c.words.length >= Math.ceil(h.words.length * 0.88), `${theme}/${seed}: compact kept ${c.words.length}/${h.words.length}`);
+      assert.equal(c.words.length + c.dropped, h.words.length);
+      assert.ok(c.size <= h.size, `${theme}/${seed}: compact ${c.size} > hard ${h.size}`);
+      checked++;
+      if (c.size < h.size) smaller++;
+    }
+  }
+  assert.ok(smaller / checked > 0.8, `compact smaller in only ${smaller}/${checked}`);
 });

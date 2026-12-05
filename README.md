@@ -39,6 +39,9 @@ rebuilds `puzzles/index.json` automatically.
 | Easy | smallest | forward-ish only | none: words never share a cell | few chunks |
 | Medium | middle | all 8 | only at a word's first/last letter | chunks, one-letter-off, stitched |
 | Hard | largest (max 20x20) | all 8, favors backward | anything goes, incl. hiding a short word inside a longer one (ERA in DESPERATION) | the most |
+| Hard (Compact) | very small (about 13x13 for 25 words) | all 8, favors backward | anything goes, chases crossings and nesting | some (less room) |
+
+Hard (Compact) places the longest words first on a deliberately tight grid, tries hundreds of layouts, keeps the one that fits the most words, and drops a word or two if they won't fit (it takes about a second).
 
 ## Layout
 

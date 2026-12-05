@@ -60,6 +60,21 @@ export const DIFFICULTIES = {
     overlap: 'any', // anything goes
     nest: true, // hard only: short words may be hidden inside longer placed words
   },
+  // Hard rules in a much smaller grid. Words are placed longest-first; whatever can't be
+  // squeezed in is dropped, and the layout that keeps the most words wins.
+  compact: {
+    density: 1.3, // aim for a very tight grid (crossings let words share cells); it grows only if too few words fit
+    drop: true, // a word that won't fit is thrown out instead of growing the grid
+    keep: 0.92, // ...a word or two may be dropped, but if fewer than this share fit, the grid grows
+    dirs: { E: 0.5, S: 0.5, SE: 0.7, NE: 1, W: 1.3, N: 1.3, NW: 1.4, SW: 1.4 },
+    decoys: 0.5, near: 0.4, blend: 0.3,
+    overlap: 'any',
+    nest: true,
+    pack: 2.2, cap: 30, // how hard to chase crossings/nesting (and ignore crowding)
+    tries: 800, // layouts attempted per grid size
+    wanted: 800, // compare them and keep the one that fits the most words
+    enough: 12, // ...but stop early once this many layouts kept every word
+  },
 };
 
 const ENGLISH = {
@@ -114,15 +129,15 @@ export function prepareWords(entries, maxSize = MAX_SIZE) {
   return { words, warnings };
 }
 
-function makeStyle(rng) {
+function makeStyle(rng, pack = 1) {
   const dirBias = {};
   for (const d of DIRECTIONS) dirBias[d.name] = (rng() - 0.5) * 0.9;
   return {
-    overlap: 0.7 + rng() * 0.9,
-    nest: (rng() - 0.5) * 1.6, // appetite for hiding a short word inside an already-placed one
+    overlap: (0.7 + rng() * 0.9) * pack,
+    nest: (rng() - 0.5) * 1.6 + (pack > 1 ? 1 : 0), // appetite for hiding a short word inside an already-placed one
     balance: 0.5 + rng() * 0.6,
-    crowd: 0.12 + rng() * 0.2,
-    edge: 0.3 + rng() * 0.9,
+    crowd: (0.12 + rng() * 0.2) / pack,
+    edge: (0.3 + rng() * 0.9) / pack,
     center: (rng() - 0.5) * 0.8,
     temp: 0.5 + rng() * 0.7,
     dirBias,
@@ -233,7 +248,7 @@ function fillGrid(cells, n, placed, words, preset, active, rng) {
 }
 
 function attempt(words, n, preset, rng) {
-  const style = makeStyle(rng);
+  const style = makeStyle(rng, preset.pack || 1);
   const active = DIRECTIONS.filter((d) => (preset.dirs[d.name] ?? 0) > 0);
   const cells = new Array(n * n).fill('');
   const placed = [];
@@ -314,7 +329,10 @@ function attempt(words, n, preset, rng) {
         }
       }
     }
-    if (!best) return null;
+    if (!best) {
+      if (preset.drop) continue; // toss this word out, keep going
+      return null;
+    }
     const { x, y, d } = best;
     for (let i = 0; i < L; i++) cells[(y + d.dy * i) * n + x + d.dx * i] = w.letters[i];
     dirCount[d.name] = (dirCount[d.name] || 0) + 1;
@@ -337,8 +355,10 @@ function attempt(words, n, preset, rng) {
   const evenness = mean > 0 ? Math.max(0, 1 - sd / mean) : 0;
   const quality = ent * 3 + evenness * 2 + overlapTotal * 0.15 + rng() * 0.3;
 
-  if (!fillGrid(cells, n, placed, words, preset, active, rng)) return null;
-  return { cells, placed, quality };
+  if (!placed.length) return null;
+  if (!fillGrid(cells, n, placed, placed, preset, active, rng)) return null;
+  // when dropping is allowed, more words kept always beats prettier
+  return { cells, placed, quality: quality + (preset.drop ? placed.length * 100 : 0) };
 }
 
 function sizeFor(words, density, minSize = 0) {
@@ -355,13 +375,17 @@ function buildGrid(words, n0, maxSize, preset, rng) {
   for (let n = Math.min(n0, maxSize); n <= maxSize; n++) {
     let best = null;
     let successes = 0;
-    for (let t = 0; t < 40 && successes < 6; t++) {
+    let complete = 0; // layouts that kept every word
+    const tries = preset.tries || 40, wanted = preset.wanted || 6;
+    for (let t = 0; t < tries && successes < wanted; t++) {
       const res = attempt(words, n, preset, rng);
       if (!res) continue;
       successes++;
+      if (res.placed.length === words.length) complete++;
       if (!best || res.quality > best.quality) best = res;
+      if (preset.enough && complete >= preset.enough) break; // plenty of full layouts: this size works
     }
-    if (best) return { n, best };
+    if (best && (!preset.drop || best.placed.length >= Math.ceil(words.length * (preset.keep || 1)))) return { n, best };
   }
   return null;
 }
@@ -394,6 +418,8 @@ export function generatePuzzle(entries, options = {}) {
   // Trim to what the largest grid can hold, then drop more only if a pick won't pack.
   const trimDensity = Math.max(preset.density, TRIM_DENSITY);
   while (pool.length > 1 && sizeFor(pool, trimDensity) > maxSize) pool.pop();
+  // Compact searches hard, so never hand it a huge list (the app sends ~25)
+  if (preset.cap && pool.length > preset.cap) pool.length = preset.cap;
 
   for (;;) {
     const built = buildGrid(pool, sizeFor(pool, preset.density, options.size || 0), maxSize, preset, rng);
@@ -401,7 +427,8 @@ export function generatePuzzle(entries, options = {}) {
       const { n, best } = built;
       const rows = [];
       for (let y = 0; y < n; y++) rows.push(best.cells.slice(y * n, y * n + n).join(''));
-      const outWords = pool.map((w) => {
+      const kept = new Set(best.placed.map((q) => q.letters));
+      const outWords = pool.filter((w) => kept.has(w.letters)).map((w) => {
         const p = best.placed.find((q) => q.letters === w.letters);
         const { word, ...extra } = w.meta;
         return {
@@ -410,7 +437,7 @@ export function generatePuzzle(entries, options = {}) {
           ...(extra.hint ? { hint: extra.hint } : {}),
         };
       });
-      return { theme: options.theme || '', seed, difficulty, size: n, grid: rows, words: outWords, available, warnings };
+      return { theme: options.theme || '', seed, difficulty, size: n, grid: rows, words: outWords, available, dropped: pool.length - outWords.length, warnings };
     }
     if (pool.length <= 1) throw new Error('Could not fit these words into a grid.');
     pool.pop();
