@@ -1,0 +1,21 @@
+{
+  "version": 1,
+  "theme": "Cookies",
+  "description": "Milk not included.",
+  "wordsPerPuzzle": 25,
+  "words": [
+    "Shortbread", "Gingersnap", "Snickerdoodle", "Macaroon", "Biscotti", "Oatmeal", "Sugar", "Butter",
+    "Molasses", "Pinwheel", "Thumbprint", "Brownie", "Oreo", "Wafer", "Sandwich", "Florentine",
+    "No-Bake", "Rugelach", "Madeleine", "Pizzelle", "Stroopwafel", "Speculoos", "Lebkuchen", "Alfajores",
+    "Spritz", "Fortune", "Peanut Butter",
+
+    "Chocolate Chip", "Oatmeal Raisin", "Macadamia", "White Chocolate", "Double Chocolate", "Biscuit", "Graham", "Linzer",
+    "Amaretti", "Anzac", "Biscoff", "Black and White", "Palmier", "Tuile", "Ladyfinger", "Kolache",
+    "Hamantaschen", "Mexican Wedding", "Tea Cake", "Sable", "Shortcake", "Cutout", "Sprinkles", "Icing",
+    "Frosting", "Dough", "Oven", "Baking Sheet", "Cookie Cutter", "Rolling Pin", "Parchment", "Crumb",
+    "Chewy", "Crunchy", "Soft Baked", "Batch", "Cookie Jar", "Milk and Cookies", "Gingerbread", "Chip",
+    "Raisin", "Walnut", "Pecan", "Almond", "Cinnamon", "Vanilla", "Nutmeg", "Whisk",
+    "Spatula", "Cooling Rack", "Dunk", "Cookie Monster", "Snickers", "Biscuit Tin", "Bake Sale", "Crinkle",
+    "Lemon Bar", "Blondie", "Whoopie Pie"
+  ]
+}

@@ -25,6 +25,12 @@
       "count": 84
     },
     {
+      "id": "cookies",
+      "file": "cookies.json",
+      "theme": "Cookies",
+      "count": 86
+    },
+    {
       "id": "dairy",
       "file": "dairy.json",
       "theme": "Dairy",
