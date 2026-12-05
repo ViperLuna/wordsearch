@@ -1,0 +1,24 @@
+{
+  "version": 1,
+  "theme": "At the Beach",
+  "description": "Sand in everything.",
+  "wordsPerPuzzle": 25,
+  "words": [
+    "Sunscreen", "Towel", "Umbrella", "Cooler", "Chair", "Blanket", "Bucket", "Shovel",
+    "Frisbee", "Floatie", "Surfboard", "Boogie Board", "Snorkel", "Flippers", "Goggles", "Hammock",
+    "Paddleboard", "Kayak", "Swimsuit", "Bikini", "Trunks", "Sunglasses", "Sun Hat", "Flip-Flops",
+    "Sandals", "Cover-Up", "Rash Guard", "Visor", "Ocean", "Waves", "Tide", "Surf",
+    "Sand", "Dunes", "Seashell", "Starfish", "Crab", "Seagull", "Pelican", "Dolphin",
+    "Jellyfish", "Seaweed", "Kelp", "Coral", "Driftwood", "Pebbles", "Sand Dollar", "Clam",
+    "Hermit", "Lifeguard", "Boardwalk", "Pier", "Lighthouse", "Cabana", "Sand Castle", "Volleyball",
+    "Bonfire", "Sunburn", "Sunset", "Sunrise", "Breeze", "Shoreline",
+
+    "Beach Ball", "Beach Towel", "Beach Bag", "Sunblock", "Aloe", "Tan Lines", "Picnic", "Popsicle",
+    "Lemonade", "Metal Detector", "Fishing Rod", "Sailboat", "Jet Ski", "Parasail", "Sandpiper", "Tide Pool",
+    "Barnacle", "Sea Glass", "Conch", "Sea Turtle", "Manta Ray", "Shark", "Whale", "Beachcomber",
+    "Surfer", "Swimmer", "Saltwater", "Riptide", "Undertow", "Low Tide", "High Tide", "Horizon",
+    "Sea Spray", "Foam", "Whitecap", "Sea Oats", "Boardshorts", "Sarong", "Wetsuit", "Sandbar",
+    "Cove", "Lagoon", "Seaside", "Vacation", "Paradise", "Palm Tree", "Coconut", "Island",
+    "Dock", "Buoy", "Anchor", "Sunbather", "Boogie", "Splash", "Snorkeling"
+  ]
+}

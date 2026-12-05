@@ -7,6 +7,12 @@
       "count": 74
     },
     {
+      "id": "beach",
+      "file": "beach.json",
+      "theme": "At the Beach",
+      "count": 117
+    },
+    {
       "id": "birthday",
       "file": "birthday.json",
       "theme": "Birthday Party",
