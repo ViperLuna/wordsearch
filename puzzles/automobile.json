@@ -1,0 +1,30 @@
+{
+  "version": 1,
+  "theme": "The Automobile",
+  "description": "Under the hood and behind the wheel.",
+  "wordsPerPuzzle": 25,
+  "words": [
+    "Engine", "Piston", "Cylinder", "Crankshaft", "Camshaft", "Alternator", "Radiator", "Carburetor",
+    "Transmission", "Clutch", "Flywheel", "Spark Plug", "Ignition", "Battery", "Starter", "Manifold",
+    "Exhaust", "Catalytic Converter", "Turbocharger", "Supercharger", "Belt", "Hose", "Coolant", "Antifreeze",
+    "Dipstick", "Oil Filter", "Chassis", "Axle", "Suspension", "Shocks", "Struts", "Caliper",
+    "Rotor", "Brake Pad", "Drum", "Tire", "Wheel", "Hubcap", "Rim", "Alignment",
+    "Drivetrain", "Differential", "Steering", "Ball Joint", "Dashboard", "Speedometer", "Odometer", "Tachometer",
+    "Fuel Gauge", "Steering Wheel", "Pedal", "Accelerator", "Gear Shift", "Handbrake", "Seatbelt", "Airbag",
+    "Glove Box", "Headrest", "Console", "Rearview Mirror", "Windshield", "Wipers", "Headlight", "Taillight",
+    "Bumper", "Fender", "Hood", "Trunk", "Grill", "Mirror", "Sunroof", "Spoiler",
+    "Wing", "Hatchback", "Sedan", "Coupe", "Convertible",
+
+    "Muffler", "Tailpipe", "Gas Tank", "Gas Cap", "Fuel Pump", "Fuel Injector", "Timing Belt", "Serpentine Belt",
+    "Head Gasket", "Water Pump", "Thermostat", "Oil Pan", "Power Steering", "Cruise Control", "Turn Signal", "Hazard Lights",
+    "Horn", "Jack", "Spare Tire", "Lug Nut", "Tread", "Valve", "Throttle", "Piston Ring",
+    "Radiator Cap", "Air Filter", "Cabin Filter", "Fuse Box", "Wiring Harness", "Sensor", "Horsepower", "Torque",
+    "Mileage", "License Plate", "Roll Cage", "Sun Visor", "Cup Holder", "Dome Light", "Rear Window", "Defroster",
+    "Heater", "Air Conditioning", "Stereo", "Subframe", "Control Arm", "CV Joint", "Wheel Well", "Tire Pressure",
+    "Minivan", "SUV", "Pickup", "Roadster", "Station Wagon", "Hot Rod", "Jalopy", "Lemon",
+    "Tune-Up", "Oil Change", "Jumper Cables", "Tow Truck", "Mechanic", "Garage", "Dealership", "Test Drive",
+    "Speed Bump", "Tailgate", "Running Board", "Roof Rack", "Hitch", "Fog Light", "Brake Light", "Blinker",
+    "Rear Bumper", "Door Handle", "Gas Pedal", "Brake Pedal", "Parking Brake", "Transmission Fluid", "Brake Fluid", "Wiper Fluid",
+    "Check Engine", "Odometer Reading"
+  ]
+}

@@ -133,6 +133,12 @@
       "count": 20
     },
     {
+      "id": "automobile",
+      "file": "automobile.json",
+      "theme": "The Automobile",
+      "count": 159
+    },
+    {
       "id": "bread",
       "file": "bread.json",
       "theme": "The Whole Loaf",
