@@ -91,6 +91,12 @@
       "count": 20
     },
     {
+      "id": "tour",
+      "file": "tour.json",
+      "theme": "On a Tour",
+      "count": 115
+    },
+    {
       "id": "rpg",
       "file": "rpg.json",
       "theme": "RPG Characters",
