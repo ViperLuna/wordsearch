@@ -55,6 +55,12 @@
       "count": 85
     },
     {
+      "id": "livingroom",
+      "file": "livingroom.json",
+      "theme": "In the Living Room",
+      "count": 107
+    },
+    {
       "id": "wood",
       "file": "wood.json",
       "theme": "Made of Wood",

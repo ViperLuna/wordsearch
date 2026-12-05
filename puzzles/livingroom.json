@@ -1,0 +1,23 @@
+{
+  "version": 1,
+  "theme": "In the Living Room",
+  "description": "Kick your feet up.",
+  "wordsPerPuzzle": 25,
+  "words": [
+    "Couch", "Sofa", "Loveseat", "Recliner", "Ottoman", "Armchair", "Bookcase", "Bookshelf",
+    "Futon", "Credenza", "End Table", "Television", "Coffee Table", "Remote", "Soundbar", "Speakers",
+    "Console", "Stereo", "DVD Player", "Blu-ray", "Fireplace", "Mantel", "Curtains", "Blinds",
+    "Carpet", "Rug", "Cushion", "Pillow", "Blanket", "Lamp", "Chandelier", "Coaster",
+    "Magazine", "Painting", "Mirror", "Photos", "Closet", "Coat Rack", "Shoe Mat",
+
+    "Throw Pillow", "Sectional", "Rocking Chair", "Bean Bag", "Pouf", "Side Table", "Console Table", "TV Stand",
+    "Entertainment Center", "Video Game", "Houseplant", "Vase", "Candle", "Clock", "Picture Frame", "Wall Art",
+    "Floor Lamp", "Table Lamp", "Lampshade", "Window", "Drapes", "Sheers", "Curtain Rod", "Throw Blanket",
+    "Afghan", "Area Rug", "Hardwood", "Baseboard", "Crown Molding", "Ceiling Fan", "Thermostat", "Smoke Detector",
+    "Doorway", "Welcome Mat", "Umbrella Stand", "Magazine Rack", "Bookend", "Knickknack", "Trinket", "Board Games",
+    "Remote Control", "Cable Box", "Air Purifier", "Humidifier", "Space Heater", "Piano", "Sideboard", "Hutch",
+    "Daybed", "Chaise", "Settee", "Hearth", "Poker", "Firewood", "Stockings", "Mantelpiece",
+    "Skylight", "Sunroom", "Popcorn", "Snacks", "Movie Night", "Nap", "Cozy", "Tidy",
+    "Dust", "Vacuum", "Cat Tree", "Pet Bed"
+  ]
+}
